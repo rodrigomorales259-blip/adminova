@@ -1,0 +1,3079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adminova — Gestión Empresarial</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f2f8;
+  --surface: #ffffff;
+  --surface2: #f5f7fc;
+  --surface3: #eaecf5;
+  --border: #dde1ef;
+  --border2: #c8cedf;
+  --accent: #2563eb;
+  --accent2: #7c3aed;
+  --accent3: #0d9488;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0891b2;
+  --text: #1e2340;
+  --text2: #5a6380;
+  --muted: #9aa3bf;
+  --heading: 'Syne', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── AUTH ─── */
+#auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 100% 70% at 20% -10%, rgba(37,99,235,.10) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 80% 110%, rgba(124,58,237,.08) 0%, transparent 60%),
+    var(--bg);
+}
+
+.auth-wrap { display: flex; width: 860px; max-width: 96vw; gap: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 60px rgba(30,35,64,.12); }
+
+.auth-left {
+  flex: 1;
+  background: linear-gradient(145deg, #2563eb, #7c3aed);
+  border: none;
+  padding: 52px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-left::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.15), transparent 70%);
+  top: -80px; right: -80px;
+}
+
+.auth-brand { font-family: var(--heading); font-size: 32px; font-weight: 800; letter-spacing: -1.5px; color: #fff; }
+.auth-brand span { color: #fff; -webkit-text-fill-color: #fff; background: none; }
+
+.auth-tagline { font-size: 15px; color: rgba(255,255,255,.75); margin-top: 12px; line-height: 1.6; }
+
+.auth-features { list-style: none; }
+.auth-features li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,.8); margin-bottom: 14px; }
+.auth-features li::before { content: '✦'; color: rgba(255,255,255,.6); font-size: 10px; }
+
+.auth-right {
+  width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 52px 36px;
+}
+
+.auth-title { font-family: var(--heading); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.auth-sub   { font-size: 13px; color: var(--text2); margin-bottom: 32px; }
+
+.field-group { margin-bottom: 18px; }
+.field-label { display: block; font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 7px; }
+
+input[type=text],input[type=password],input[type=date],input[type=number],select,textarea {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus,select:focus,textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+select option { background: var(--surface2); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px; border-radius: var(--radius-sm);
+  border: none; cursor: pointer;
+  font-family: var(--body); font-size: 13px; font-weight: 500;
+  transition: all .18s; white-space: nowrap;
+}
+.btn-primary  { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+.btn-primary:hover { opacity: .88; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,.30); }
+.btn-success  { background: var(--success); color: #fff; }
+.btn-success:hover { opacity: .88; }
+.btn-danger   { background: var(--danger); color: #fff; }
+.btn-danger:hover { opacity: .88; }
+.btn-ghost    { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-teal     { background: var(--accent3); color: #000; font-weight: 600; }
+.btn-teal:hover { opacity: .88; }
+.btn-full     { width: 100%; justify-content: center; padding: 13px; font-size: 14px; }
+.btn-sm       { padding: 6px 13px; font-size: 12px; border-radius: 7px; }
+.btn-xs       { padding: 4px 9px; font-size: 11px; border-radius: 6px; }
+
+.auth-error { color: var(--danger); font-size: 12px; margin-top: 10px; text-align: center; }
+.demo-hint  { font-size: 11px; color: var(--muted); margin-top: 18px; text-align: center; line-height: 1.7; }
+
+/* ─── APP SHELL ─── */
+#app { display: none; }
+
+.sidebar {
+  width: 220px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  display: flex; flex-direction: column;
+  z-index: 50;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  padding: 22px 20px 16px;
+  font-family: var(--heading);
+  font-size: 20px; font-weight: 800;
+  letter-spacing: -1px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.sidebar-logo span { background: linear-gradient(135deg, #2563eb, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.sidebar-logo small { display: block; font-size: 10px; color: var(--muted); font-weight: 400; letter-spacing: .05em; margin-top: 2px; font-family: var(--body); }
+
+.sidebar-section { padding: 18px 12px 6px; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; margin: 1px 8px;
+  border-radius: var(--radius-sm);
+  border: none; background: transparent;
+  color: var(--text2); font-family: var(--body); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .18s; text-align: left; width: calc(100% - 16px);
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: rgba(61,127,255,.15); color: var(--accent); }
+.nav-item.active .nav-icon { color: var(--accent); }
+.nav-icon { font-size: 16px; width: 20px; text-align: center; }
+.nav-badge { margin-left: auto; background: var(--danger); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 99px; font-weight: 700; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 12px;
+  border-top: 1px solid var(--border);
+}
+.sidebar-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 8px; border-radius: var(--radius-sm);
+}
+.user-avatar-sm {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.sidebar-user-info { flex: 1; overflow: hidden; }
+.sidebar-user-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidebar-user-role { font-size: 10px; color: var(--muted); }
+.btn-logout { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 16px; padding: 4px; transition: color .18s; }
+.btn-logout:hover { color: var(--danger); }
+
+.main { margin-left: 220px; min-height: 100vh; }
+
+.topbar {
+  height: 56px;
+  background: rgba(255,255,255,.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 28px; gap: 16px;
+  position: sticky; top: 0; z-index: 40;
+  box-shadow: 0 1px 6px rgba(30,35,64,.06);
+}
+
+.topbar-breadcrumb { font-size: 13px; color: var(--text2); }
+.topbar-breadcrumb strong { color: var(--text); font-weight: 600; }
+
+.topbar-actions { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+
+.content { padding: 28px 32px; }
+
+/* ─── PAGES ─── */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+.page-title  { font-family: var(--heading); font-size: 24px; font-weight: 800; letter-spacing: -.5px; }
+.page-sub    { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.page-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ─── STATS ─── */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 14px; margin-bottom: 28px; }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 1px 4px rgba(30,35,64,.05);
+}
+.stat-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+}
+.stat-blue::after   { background: var(--accent); }
+.stat-purple::after { background: var(--accent2); }
+.stat-green::after  { background: var(--success); }
+.stat-teal::after   { background: var(--accent3); }
+.stat-yellow::after { background: var(--warning); }
+.stat-red::after    { background: var(--danger); }
+.stat-val   { font-family: var(--heading); font-size: 34px; font-weight: 800; line-height: 1; }
+.stat-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: .07em; margin-top: 6px; }
+.stat-delta { font-size: 11px; margin-top: 8px; }
+
+/* ─── CARDS / GRID ─── */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 14px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: border-color .2s, box-shadow .2s;
+  box-shadow: 0 1px 4px rgba(30,35,64,.05);
+}
+.card:hover { border-color: var(--border2); box-shadow: 0 4px 16px rgba(30,35,64,.10); }
+.card-clickable { cursor: pointer; }
+.card-clickable:hover { border-color: var(--accent); }
+
+/* ─── TABLE ─── */
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.table-toolbar { padding: 14px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.search-input { flex: 1; min-width: 180px; }
+
+table { width: 100%; border-collapse: collapse; }
+th { padding: 11px 14px; text-align: left; font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; background: var(--surface2); border-bottom: 1px solid var(--border); }
+td { padding: 13px 14px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tbody tr { transition: background .12s; }
+tbody tr:hover td { background: var(--surface2); }
+
+/* ─── BADGES ─── */
+.badge {
+  display: inline-flex; align-items: center; padding: 3px 9px;
+  border-radius: 99px; font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+}
+.b-pending  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.b-active   { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.b-done     { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.b-overdue  { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.b-paused   { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.b-planning { background: #ccfbf1; color: #134e4a; border: 1px solid #99f6e4; }
+.b-admin    { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+.b-mgr      { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.b-user     { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.b-alta     { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.b-media    { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.b-baja     { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+
+/* ─── PROGRESS ─── */
+.prog-bar { background: var(--surface3); border-radius: 99px; height: 7px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 99px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(30,35,64,.35);
+  backdrop-filter: blur(6px);
+  z-index: 200; display: none;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 18px;
+  padding: 30px;
+  width: 600px; max-width: 98vw;
+  max-height: 92vh; overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(30,35,64,.15);
+  animation: modalIn .2s ease;
+}
+.modal-lg { width: 780px; }
+.modal-xl { width: 980px; }
+
+@keyframes modalIn { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: none; } }
+
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.modal-title  { font-family: var(--heading); font-size: 20px; font-weight: 700; }
+.modal-close  { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px; line-height: 1; border-radius: 6px; transition: all .18s; }
+.modal-close:hover { color: var(--text); background: var(--surface2); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.form-actions { display: flex; gap: 10px; margin-top: 22px; }
+.form-actions .btn { flex: 1; justify-content: center; }
+
+/* ─── PROJECT SPECIFIC ─── */
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+  cursor: pointer;
+}
+.project-card:hover { border-color: var(--accent); box-shadow: 0 6px 28px rgba(30,35,64,.12); }
+.project-card-header { padding: 18px 20px 14px; position: relative; }
+.project-card-color-bar { height: 3px; position: absolute; top: 0; left: 0; right: 0; }
+.project-card-body { padding: 0 20px 18px; }
+.project-card-footer { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.project-name { font-family: var(--heading); font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.project-dept { font-size: 11px; color: var(--text2); margin-bottom: 10px; }
+
+.budget-ring { display: flex; align-items: center; gap: 12px; }
+.budget-info { flex: 1; }
+.budget-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+.budget-val   { font-family: var(--heading); font-size: 15px; font-weight: 700; }
+
+/* ─── GANTT / TIMELINE ─── */
+.gantt-wrap { overflow-x: auto; }
+.gantt-table { border-collapse: collapse; min-width: 100%; }
+.gantt-table th, .gantt-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; font-size: 12px; }
+.gantt-table th { background: var(--surface2); font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.gantt-bar-cell { padding: 6px 0 !important; min-width: 600px; }
+.gantt-bar-wrap { position: relative; height: 24px; background: var(--surface3); border-radius: 4px; }
+.gantt-bar { position: absolute; height: 100%; border-radius: 4px; display: flex; align-items: center; padding: 0 8px; font-size: 10px; font-weight: 600; color: #fff; overflow: hidden; white-space: nowrap; min-width: 20px; }
+.gantt-today { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--danger); opacity: .7; z-index: 2; }
+
+/* ─── SUBACTIVIDADES ─── */
+.subact-list { margin-top: 14px; }
+.subact-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; background: var(--surface2);
+  border: 1px solid var(--border); border-radius: 9px; margin-bottom: 7px;
+}
+.subact-check { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border2); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .18s; flex-shrink: 0; }
+.subact-check.done { background: var(--success); border-color: var(--success); }
+.subact-check.done::after { content: '✓'; font-size: 11px; color: #fff; font-weight: 700; }
+.subact-name { flex: 1; font-size: 13px; }
+.subact-name.done-text { text-decoration: line-through; color: var(--muted); }
+.subact-meta { font-size: 11px; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* ─── BUDGET DETAIL ─── */
+.budget-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.budget-row:last-child { border-bottom: none; }
+.budget-concept { flex: 1; font-size: 13px; }
+.budget-amount { font-family: var(--heading); font-size: 14px; font-weight: 700; }
+.budget-type { font-size: 10px; color: var(--muted); }
+
+/* ─── OPERATIONS LOG ─── */
+.oplog-item {
+  display: flex; gap: 14px;
+  padding: 12px 16px; background: var(--surface2);
+  border: 1px solid var(--border); border-radius: 9px; margin-bottom: 8px;
+}
+.oplog-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+.oplog-content { flex: 1; }
+.oplog-title { font-size: 13px; font-weight: 500; }
+.oplog-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ─── TABS ─── */
+.tab-bar { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+.tab-btn { padding: 10px 18px; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--text2); font-family: var(--body); font-size: 13px; font-weight: 500; cursor: pointer; transition: all .18s; }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── SECTION HEADER ─── */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.section-title { font-family: var(--heading); font-size: 16px; font-weight: 700; }
+
+/* ─── NOTIFY ─── */
+.notif {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 12px; padding: 13px 18px; font-size: 13px;
+  box-shadow: 0 8px 30px rgba(30,35,64,.15); z-index: 400;
+  transform: translateY(80px); opacity: 0;
+  transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  max-width: 320px; color: var(--text);
+}
+.notif.show { transform: translateY(0); opacity: 1; }
+.notif.ok  { border-left: 3px solid var(--success); }
+.notif.err { border-left: 3px solid var(--danger); }
+
+/* ─── MISC ─── */
+.empty-state { text-align: center; padding: 56px 20px; color: var(--text2); }
+.empty-state .ico { font-size: 46px; margin-bottom: 14px; opacity: .5; }
+.empty-state h3 { font-family: var(--heading); font-size: 18px; color: var(--text); margin-bottom: 8px; }
+.empty-state p  { font-size: 13px; }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; background: var(--surface3); border: 1px solid var(--border); border-radius: 99px; font-size: 11px; color: var(--text2); }
+
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+.color-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+.hidden { display: none !important; }
+.admin-only { }
+
+/* ─── ACTIVITY SEGMENT BAR ─── */
+.act-seg-bar {
+  display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.act-seg {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text2);
+  font-family: var(--body); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .18s;
+}
+.act-seg:hover { border-color: var(--accent); color: var(--accent); }
+.act-seg.active { background: rgba(61,127,255,.15); border-color: var(--accent); color: var(--accent); }
+
+/* ─── PERIODICA HISTORIAL DOTS ─── */
+.hist-dots { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.hist-dot {
+  width: 22px; height: 22px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: #fff;
+  cursor: default; position: relative;
+}
+.hist-dot:hover::after {
+  content: attr(data-tip);
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 6px; padding: 4px 8px; font-size: 10px; color: var(--text);
+  white-space: nowrap; z-index: 10; pointer-events: none;
+}
+
+/* ─── GANTT SVG ─── */
+.gantt-svg-wrap {
+  overflow-x: auto; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(30,35,64,.05);
+}
+.gantt-svg-wrap svg { display: block; }
+
+/* ─── GANTT REPORT CARD ─── */
+.gantt-report-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px; margin-bottom: 20px;
+}
+.gantt-report-title {
+  font-family: var(--heading); font-size: 16px; font-weight: 700;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+}
+
+/* ─── CUMPLIMIENTO CALENDARIO ─── */
+.cal-month-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 10px; margin-top: 12px;
+}
+.cal-month-cell {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px; text-align: center;
+}
+.cal-month-name { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 6px; }
+.cal-month-pct  { font-family: var(--heading); font-size: 22px; font-weight: 800; }
+.cal-month-bar  { margin-top: 6px; }
+
+/* ─── VENCIMIENTO TAG ─── */
+.venc-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+  background: rgba(61,127,255,.12); color: var(--accent); border: 1px solid rgba(61,127,255,.2);
+}
+.venc-tag.urgente { background: rgba(229,64,74,.12); color: var(--danger); border-color: rgba(229,64,74,.2); }
+.venc-tag.hoy     { background: rgba(240,165,0,.12);  color: var(--warning); border-color: rgba(240,165,0,.2); }
+
+/* Responsive hint */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .main { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<!-- ═══════════════ AUTH ═══════════════ -->
+<div id="auth-screen">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div>
+        <div class="auth-brand"><span>Adminova</span></div>
+        <div class="auth-tagline">Plataforma integral de gestión<br>empresarial por departamentos</div>
+      </div>
+      <ul class="auth-features">
+        <li>Gestión de actividades por departamento</li>
+        <li>Módulo completo de proyectos</li>
+        <li>Subactividades y avances de tareas</li>
+        <li>Presupuestos y control financiero</li>
+        <li>Registro de operaciones y bitácora</li>
+        <li>Reportes de cumplimiento en tiempo real</li>
+      </ul>
+      <div style="font-size:11px;color:rgba(255,255,255,.5)">© 2026 Adminova · v3.0</div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-title">Iniciar sesión</div>
+      <div class="auth-sub">Accede con tu usuario empresarial</div>
+      <div class="field-group">
+        <label class="field-label">Usuario</label>
+        <input type="text" id="login-user" placeholder="nombre de usuario">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Contraseña</label>
+        <input type="password" id="login-pass" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">Entrar al sistema</button>
+      <div id="login-error" class="auth-error"></div>
+      <div class="demo-hint">
+        <strong>Admin:</strong> admin / admin123<br>
+        <strong>Gerente:</strong> jgomez / demo123 &nbsp;|&nbsp; atorres / demo123<br>
+        <strong>Usuario:</strong> pruiz / demo123
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>Adminova</span>
+      <small>ADMINOVA</small>
+    </div>
+    <div class="sidebar-section">Principal</div>
+    <button class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard">
+      <span class="nav-icon">⬡</span> Dashboard
+    </button>
+
+    <div class="sidebar-section">Actividades</div>
+    <button class="nav-item" onclick="showPage('actividades')" id="nav-actividades">
+      <span class="nav-icon">✔</span> Actividades
+      <span class="nav-badge hidden" id="badge-vencidas">0</span>
+    </button>
+    <button class="nav-item" onclick="showPage('departamentos')" id="nav-departamentos">
+      <span class="nav-icon">🏢</span> Departamentos
+    </button>
+
+    <div class="sidebar-section">Proyectos</div>
+    <button class="nav-item" onclick="showPage('proyectos')" id="nav-proyectos">
+      <span class="nav-icon">◈</span> Proyectos
+    </button>
+    <button class="nav-item" onclick="showPage('presupuestos')" id="nav-presupuestos">
+      <span class="nav-icon">$</span> Presupuestos
+    </button>
+    <button class="nav-item" onclick="showPage('operaciones')" id="nav-operaciones">
+      <span class="nav-icon">⚡</span> Operaciones
+    </button>
+
+    <div class="sidebar-section">Análisis</div>
+    <button class="nav-item" onclick="showPage('reportes')" id="nav-reportes">
+      <span class="nav-icon">📊</span> Reportes
+    </button>
+
+    <div class="sidebar-section admin-only hidden" id="sec-admin">Administración</div>
+    <button class="nav-item admin-only hidden" onclick="showPage('usuarios')" id="nav-usuarios">
+      <span class="nav-icon">👤</span> Usuarios
+    </button>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar-sm" id="sb-avatar"></div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sb-name">–</div>
+          <div class="sidebar-user-role" id="sb-role">–</div>
+        </div>
+        <button class="btn-logout" onclick="doLogout()" title="Salir">⏏</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-breadcrumb" id="topbar-bc"><strong>Dashboard</strong></div>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </div>
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div><div class="page-title" id="dash-title">Panel General</div><div class="page-sub" id="dash-date"></div></div>
+          <div class="page-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModalActividad()">+ Actividad</button>
+            <button class="btn btn-teal btn-sm" onclick="openModalProyecto()">+ Proyecto</button>
+          </div>
+        </div>
+        <div class="stats-grid" id="dash-stats"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px" id="dash-mid">
+          <div>
+            <div class="section-header"><div class="section-title">Proyectos activos</div><button class="btn btn-ghost btn-sm" onclick="showPage('proyectos')">Ver todos →</button></div>
+            <div id="dash-proyectos"></div>
+          </div>
+          <div>
+            <div class="section-header"><div class="section-title">Actividades recientes</div><button class="btn btn-ghost btn-sm" onclick="showPage('actividades')">Ver todas →</button></div>
+            <div id="dash-actividades"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ACTIVIDADES ── -->
+      <div class="page" id="page-actividades">
+        <div class="page-header">
+          <div><div class="page-title">Actividades</div><div class="page-sub">Periódicas y de una ocasión · por departamento · cumplimientos</div></div>
+          <div class="page-actions"><button class="btn btn-primary btn-sm" onclick="openModalActividad()">+ Nueva Actividad</button></div>
+        </div>
+        <div class="act-seg-bar">
+          <button class="act-seg active" id="seg-todas"      onclick="setActSeg('todas')">📋 Todas</button>
+          <button class="act-seg"        id="seg-periodicas" onclick="setActSeg('periodicas')">🔁 Periódicas</button>
+          <button class="act-seg"        id="seg-unicas"     onclick="setActSeg('unicas')">🎯 De una ocasión</button>
+        </div>
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <input type="text" class="search-input" id="search-act" placeholder="🔍  Buscar…" oninput="renderActividades()">
+            <select id="fa-dept" onchange="renderActividades()" style="width:auto;min-width:150px"><option value="">Todos los dept.</option></select>
+            <select id="fa-status" onchange="renderActividades()" style="width:auto;min-width:130px">
+              <option value="">Todos los estados</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="en_progreso">En progreso</option>
+              <option value="completado">Completado</option>
+              <option value="vencido">Vencido</option>
+            </select>
+            <select id="fa-prio" onchange="renderActividades()" style="width:auto;min-width:120px">
+              <option value="">Toda prioridad</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+            <select id="fa-period" onchange="renderActividades()" style="width:auto;min-width:140px">
+              <option value="">Toda periodicidad</option>
+              <option value="semanal">Semanal</option>
+              <option value="mensual">Mensual</option>
+              <option value="trimestral">Trimestral</option>
+              <option value="anual">Anual</option>
+            </select>
+          </div>
+          <div id="act-table"></div>
+        </div>
+      </div>
+
+      <!-- ── DEPARTAMENTOS ── -->
+      <div class="page" id="page-departamentos">
+        <div class="page-header">
+          <div><div class="page-title">Departamentos</div><div class="page-sub">Seguimiento de áreas, actividades y proyectos</div></div>
+          <div class="page-actions admin-only hidden"><button class="btn btn-primary btn-sm" onclick="openModalDept()">+ Departamento</button></div>
+        </div>
+        <div class="grid-2" id="dept-grid"></div>
+      </div>
+
+      <!-- ── DETALLE DEPARTAMENTO ── -->
+      <div class="page" id="page-dept-detalle">
+        <div class="page-header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <button class="btn btn-ghost btn-sm" onclick="showPage('departamentos')">← Volver</button>
+            <div>
+              <div class="page-title" id="dd-title">Departamento</div>
+              <div class="page-sub" id="dd-sub"></div>
+            </div>
+          </div>
+          <div class="page-actions" id="dd-actions"></div>
+        </div>
+        <div id="dd-content"></div>
+      </div>
+
+      <!-- ── PROYECTOS ── -->
+      <div class="page" id="page-proyectos">
+        <div class="page-header">
+          <div><div class="page-title">Proyectos</div><div class="page-sub">Gestión integral · actividades · presupuesto · operación</div></div>
+          <div class="page-actions"><button class="btn btn-primary btn-sm" onclick="openModalProyecto()">+ Nuevo Proyecto</button></div>
+        </div>
+        <div class="stats-grid" id="proy-stats"></div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+          <input type="text" id="search-proy" placeholder="🔍  Buscar proyecto…" style="flex:1;min-width:180px" oninput="renderProyectos()">
+          <select id="fp-status" onchange="renderProyectos()" style="width:auto;min-width:140px">
+            <option value="">Todos los estados</option>
+            <option value="planificacion">Planificación</option>
+            <option value="activo">Activo</option>
+            <option value="pausado">Pausado</option>
+            <option value="completado">Completado</option>
+          </select>
+          <select id="fp-dept" onchange="renderProyectos()" style="width:auto;min-width:150px"><option value="">Todos los dept.</option></select>
+        </div>
+        <div class="grid-2" id="proy-grid"></div>
+      </div>
+
+      <!-- ── DETALLE PROYECTO ── -->
+      <div class="page" id="page-proyecto-detalle">
+        <div class="page-header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <button class="btn btn-ghost btn-sm" onclick="showPage('proyectos')">← Volver</button>
+            <div>
+              <div class="page-title" id="pd-title">Proyecto</div>
+              <div class="page-sub" id="pd-sub"></div>
+            </div>
+          </div>
+          <div class="page-actions" id="pd-actions"></div>
+        </div>
+        <div id="pd-content"></div>
+      </div>
+
+      <!-- ── PRESUPUESTOS ── -->
+      <div class="page" id="page-presupuestos">
+        <div class="page-header">
+          <div><div class="page-title">Presupuestos</div><div class="page-sub">Control financiero de proyectos y departamentos</div></div>
+          <div class="page-actions"><button class="btn btn-primary btn-sm" onclick="openModalPresupuesto()">+ Registro</button></div>
+        </div>
+        <div class="stats-grid" id="budget-stats"></div>
+        <div class="table-wrap" style="margin-bottom:24px">
+          <div class="table-toolbar">
+            <input type="text" id="search-budget" placeholder="🔍  Buscar…" style="flex:1" oninput="renderPresupuestos()">
+            <select id="fb-proy" onchange="renderPresupuestos()" style="width:auto;min-width:150px"><option value="">Todos los proyectos</option></select>
+            <select id="fb-tipo" onchange="renderPresupuestos()" style="width:auto;min-width:130px">
+              <option value="">Todos los tipos</option>
+              <option value="ingreso">Ingreso</option>
+              <option value="gasto">Gasto</option>
+            </select>
+          </div>
+          <div id="budget-table"></div>
+        </div>
+      </div>
+
+      <!-- ── OPERACIONES ── -->
+      <div class="page" id="page-operaciones">
+        <div class="page-header">
+          <div><div class="page-title">Operaciones</div><div class="page-sub">Bitácora de operaciones y eventos del sistema</div></div>
+          <div class="page-actions"><button class="btn btn-primary btn-sm" onclick="openModalOperacion()">+ Registro</button></div>
+        </div>
+        <div class="stats-grid" id="op-stats"></div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+          <input type="text" id="search-op" placeholder="🔍  Buscar operación…" style="flex:1;min-width:180px" oninput="renderOperaciones()">
+          <select id="fo-proy" onchange="renderOperaciones()" style="width:auto;min-width:150px"><option value="">Todos los proyectos</option></select>
+          <select id="fo-tipo" onchange="renderOperaciones()" style="width:auto;min-width:150px">
+            <option value="">Todos los tipos</option>
+            <option value="avance">Avance</option>
+            <option value="incidencia">Incidencia</option>
+            <option value="reunion">Reunión</option>
+            <option value="entrega">Entrega</option>
+            <option value="cambio">Cambio de alcance</option>
+            <option value="pago">Pago / Gasto</option>
+          </select>
+        </div>
+        <div id="op-list"></div>
+      </div>
+
+      <!-- ── REPORTES ── -->
+      <div class="page" id="page-reportes">
+        <div class="page-header">
+          <div><div class="page-title">Reportes</div><div class="page-sub">Análisis de cumplimiento · proyectos · presupuestos</div></div>
+        </div>
+        <div id="reportes-content"></div>
+      </div>
+
+      <!-- ── USUARIOS ── -->
+      <div class="page" id="page-usuarios">
+        <div class="page-header">
+          <div><div class="page-title">Usuarios</div><div class="page-sub">Administración de cuentas y permisos</div></div>
+          <div class="page-actions"><button class="btn btn-primary btn-sm" onclick="openModalUsuario()">+ Nuevo Usuario</button></div>
+        </div>
+        <div class="grid-3" id="users-grid"></div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ════════ MODALS ════════ -->
+
+<!-- Actividad -->
+<div class="modal-overlay" id="modal-actividad">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="ma-title">Nueva Actividad</div>
+      <button class="modal-close" onclick="closeModal('modal-actividad')">✕</button>
+    </div>
+    <input type="hidden" id="ma-id">
+    <div class="field-group"><label class="field-label">Nombre *</label><input type="text" id="ma-nombre" placeholder="Nombre de la actividad"></div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Departamento *</label><select id="ma-dept"></select></div>
+      <div class="field-group"><label class="field-label">Responsable *</label><select id="ma-resp"></select></div>
+    </div>
+    <!-- Tipo: única / periódica -->
+    <div class="field-group">
+      <label class="field-label">Tipo de actividad</label>
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;transition:border-color .18s" id="tipo-unica-label">
+          <input type="radio" name="ma-tipo" id="ma-tipo-unica" value="unica" checked onchange="toggleTipoFields()" style="accent-color:var(--accent)">
+          <span>🎯 <strong>Única</strong> — ocurre una vez</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;transition:border-color .18s" id="tipo-per-label">
+          <input type="radio" name="ma-tipo" id="ma-tipo-periodica" value="periodica" onchange="toggleTipoFields()" style="accent-color:var(--accent)">
+          <span>🔁 <strong>Periódica</strong> — se repite</span>
+        </label>
+      </div>
+    </div>
+    <!-- Campos periódica (hidden by default) -->
+    <div id="ma-periodic-fields" style="display:none">
+      <div class="form-row">
+        <div class="field-group"><label class="field-label">Periodicidad *</label>
+          <select id="ma-periodicidad">
+            <option value="semanal">Semanal</option>
+            <option value="mensual" selected>Mensual</option>
+            <option value="trimestral">Trimestral</option>
+            <option value="anual">Anual</option>
+          </select>
+        </div>
+        <div class="field-group"><label class="field-label">Día de vencimiento</label>
+          <input type="number" id="ma-dia-venc" min="1" max="31" placeholder="Ej: 5 (día del mes)">
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Prioridad</label>
+        <select id="ma-prio"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select>
+      </div>
+      <div class="field-group"><label class="field-label">Estado</label>
+        <select id="ma-estado"><option value="pendiente">Pendiente</option><option value="en_progreso">En progreso</option><option value="completado">Completado</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Fecha Inicio</label><input type="date" id="ma-inicio"></div>
+      <div class="field-group"><label class="field-label">Fecha Límite *</label><input type="date" id="ma-limite"></div>
+    </div>
+    <div class="field-group"><label class="field-label">% Cumplimiento</label><input type="number" id="ma-cumpl" min="0" max="100" placeholder="0 – 100"></div>
+    <div class="field-group"><label class="field-label">Descripción / Criterio</label><textarea id="ma-desc" rows="2" placeholder="Criterio de éxito…"></textarea></div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-actividad')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveActividad()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Proyecto -->
+<div class="modal-overlay" id="modal-proyecto">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="mp-title">Nuevo Proyecto</div>
+      <button class="modal-close" onclick="closeModal('modal-proyecto')">✕</button>
+    </div>
+    <input type="hidden" id="mp-id">
+    <div class="form-row">
+      <div class="field-group" style="grid-column:span 2"><label class="field-label">Nombre del Proyecto *</label><input type="text" id="mp-nombre" placeholder="Nombre del proyecto"></div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Departamento *</label><select id="mp-dept"></select></div>
+      <div class="field-group"><label class="field-label">Responsable / PM *</label><select id="mp-resp"></select></div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Estado</label>
+        <select id="mp-estado"><option value="planificacion">Planificación</option><option value="activo" selected>Activo</option><option value="pausado">Pausado</option><option value="completado">Completado</option></select>
+      </div>
+      <div class="field-group"><label class="field-label">Prioridad</label>
+        <select id="mp-prio"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Fecha Inicio *</label><input type="date" id="mp-inicio"></div>
+      <div class="field-group"><label class="field-label">Fecha Fin *</label><input type="date" id="mp-fin"></div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Presupuesto Total ($)</label><input type="number" id="mp-presupuesto" placeholder="0.00" min="0"></div>
+      <div class="field-group"><label class="field-label">% Avance</label><input type="number" id="mp-avance" placeholder="0" min="0" max="100"></div>
+    </div>
+    <div class="field-group"><label class="field-label">Descripción / Alcance</label><textarea id="mp-desc" rows="3" placeholder="Describe el alcance y objetivos del proyecto…"></textarea></div>
+    <div class="field-group"><label class="field-label">Color del proyecto</label>
+      <select id="mp-color">
+        <option value="#3d7fff">Azul</option><option value="#6c2bd9">Morado</option><option value="#0fb97a">Verde</option>
+        <option value="#f0a500">Amarillo</option><option value="#e5404a">Rojo</option><option value="#ec4899">Rosa</option>
+        <option value="#00c4a0">Teal</option><option value="#f97316">Naranja</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-proyecto')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveProyecto()">Guardar Proyecto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Subactividad (dentro de proyecto) -->
+<div class="modal-overlay" id="modal-subact">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="msa-title">Nueva Actividad de Proyecto</div>
+      <button class="modal-close" onclick="closeModal('modal-subact')">✕</button>
+    </div>
+    <input type="hidden" id="msa-id">
+    <input type="hidden" id="msa-proy-id">
+    <div class="field-group"><label class="field-label">Nombre *</label><input type="text" id="msa-nombre" placeholder="Nombre de la actividad"></div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Responsable</label><select id="msa-resp"></select></div>
+      <div class="field-group"><label class="field-label">Prioridad</label>
+        <select id="msa-prio"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Estado</label>
+        <select id="msa-estado"><option value="pendiente">Pendiente</option><option value="en_progreso">En progreso</option><option value="completado">Completado</option></select>
+      </div>
+      <div class="field-group"><label class="field-label">% Avance</label><input type="number" id="msa-avance" min="0" max="100" placeholder="0 – 100"></div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Fecha Inicio</label><input type="date" id="msa-inicio"></div>
+      <div class="field-group"><label class="field-label">Fecha Límite</label><input type="date" id="msa-limite"></div>
+    </div>
+    <div class="field-group"><label class="field-label">Descripción</label><textarea id="msa-desc" rows="2"></textarea></div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-subact')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveSubact()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sub-subactividad -->
+<div class="modal-overlay" id="modal-subsubact">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Nueva Sub-tarea</div>
+      <button class="modal-close" onclick="closeModal('modal-subsubact')">✕</button>
+    </div>
+    <input type="hidden" id="mssa-act-id">
+    <div class="field-group"><label class="field-label">Nombre *</label><input type="text" id="mssa-nombre" placeholder="Descripción de la sub-tarea"></div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Responsable</label><select id="mssa-resp"></select></div>
+      <div class="field-group"><label class="field-label">Fecha Límite</label><input type="date" id="mssa-limite"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-subsubact')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveSubSubact()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Presupuesto -->
+<div class="modal-overlay" id="modal-presupuesto">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="mbud-title">Registro de Presupuesto</div>
+      <button class="modal-close" onclick="closeModal('modal-presupuesto')">✕</button>
+    </div>
+    <input type="hidden" id="mbud-id">
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Proyecto</label><select id="mbud-proy"></select></div>
+      <div class="field-group"><label class="field-label">Tipo *</label>
+        <select id="mbud-tipo"><option value="ingreso">Ingreso</option><option value="gasto">Gasto</option></select>
+      </div>
+    </div>
+    <div class="field-group"><label class="field-label">Concepto *</label><input type="text" id="mbud-concepto" placeholder="Descripción del concepto"></div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Monto ($) *</label><input type="number" id="mbud-monto" min="0" placeholder="0.00"></div>
+      <div class="field-group"><label class="field-label">Fecha</label><input type="date" id="mbud-fecha"></div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Categoría</label>
+        <select id="mbud-cat">
+          <option value="personal">Personal</option><option value="materiales">Materiales</option>
+          <option value="servicios">Servicios</option><option value="tecnologia">Tecnología</option>
+          <option value="infraestructura">Infraestructura</option><option value="marketing">Marketing</option>
+          <option value="otros">Otros</option>
+        </select>
+      </div>
+      <div class="field-group"><label class="field-label">Estado</label>
+        <select id="mbud-estado"><option value="aprobado">Aprobado</option><option value="pendiente">Pendiente</option><option value="rechazado">Rechazado</option></select>
+      </div>
+    </div>
+    <div class="field-group"><label class="field-label">Notas</label><textarea id="mbud-notas" rows="2" placeholder="Observaciones opcionales…"></textarea></div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-presupuesto')">Cancelar</button>
+      <button class="btn btn-primary" onclick="savePresupuesto()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Operación -->
+<div class="modal-overlay" id="modal-operacion">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="mop-title">Nuevo Registro de Operación</div>
+      <button class="modal-close" onclick="closeModal('modal-operacion')">✕</button>
+    </div>
+    <input type="hidden" id="mop-id">
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Proyecto</label><select id="mop-proy"></select></div>
+      <div class="field-group"><label class="field-label">Tipo de Operación *</label>
+        <select id="mop-tipo">
+          <option value="avance">Avance</option><option value="incidencia">Incidencia</option>
+          <option value="reunion">Reunión</option><option value="entrega">Entrega</option>
+          <option value="cambio">Cambio de alcance</option><option value="pago">Pago / Gasto</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group"><label class="field-label">Título *</label><input type="text" id="mop-titulo" placeholder="Resumen de la operación"></div>
+    <div class="field-group"><label class="field-label">Descripción detallada</label><textarea id="mop-desc" rows="3" placeholder="Describe lo ocurrido, decisiones, resultados…"></textarea></div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Fecha</label><input type="date" id="mop-fecha"></div>
+      <div class="field-group"><label class="field-label">Responsable</label><select id="mop-resp"></select></div>
+    </div>
+    <div class="field-group"><label class="field-label">Monto relacionado ($) — opcional</label><input type="number" id="mop-monto" min="0" placeholder="0.00"></div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-operacion')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveOperacion()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Usuario -->
+<div class="modal-overlay" id="modal-usuario">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="mu-title">Nuevo Usuario</div>
+      <button class="modal-close" onclick="closeModal('modal-usuario')">✕</button>
+    </div>
+    <input type="hidden" id="mu-id">
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Nombre Completo *</label><input type="text" id="mu-nombre" placeholder="Nombre y apellido"></div>
+      <div class="field-group"><label class="field-label">Usuario *</label><input type="text" id="mu-login" placeholder="nombre_usuario"></div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Contraseña *</label><input type="password" id="mu-pass" placeholder="mín. 6 caracteres"></div>
+      <div class="field-group"><label class="field-label">Rol</label>
+        <select id="mu-rol"><option value="usuario">Usuario</option><option value="gerente">Gerente</option><option value="admin">Administrador</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Departamento</label><select id="mu-dept"></select></div>
+      <div class="field-group"><label class="field-label">Email</label><input type="text" id="mu-email" placeholder="correo@empresa.com"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-usuario')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveUsuario()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dept -->
+<div class="modal-overlay" id="modal-dept">
+  <div class="modal" style="width:440px">
+    <div class="modal-header">
+      <div class="modal-title">Nuevo Departamento</div>
+      <button class="modal-close" onclick="closeModal('modal-dept')">✕</button>
+    </div>
+    <div class="field-group"><label class="field-label">Nombre *</label><input type="text" id="md-nombre" placeholder="Ej: Recursos Humanos"></div>
+    <div class="form-row">
+      <div class="field-group"><label class="field-label">Ícono (emoji)</label><input type="text" id="md-icono" placeholder="🏢"></div>
+      <div class="field-group"><label class="field-label">Color</label>
+        <select id="md-color">
+          <option value="#3d7fff">Azul</option><option value="#6c2bd9">Morado</option><option value="#0fb97a">Verde</option>
+          <option value="#f0a500">Amarillo</option><option value="#e5404a">Rojo</option><option value="#ec4899">Rosa</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-dept')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveDept()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
+<script>
+// ──────────────────────────────────────────────
+//  DATA
+// ──────────────────────────────────────────────
+const COLORS = ['#3d7fff','#6c2bd9','#0fb97a','#f0a500','#e5404a','#ec4899','#00c4a0','#f97316'];
+
+const db = {
+  users: [
+    {id:1,nombre:'Administrador', login:'admin',   pass:'admin123', rol:'admin',   deptId:null, email:'admin@empresa.com',  color:'#3d7fff'},
+    {id:2,nombre:'Juan Gómez',    login:'jgomez',  pass:'demo123',  rol:'gerente', deptId:1,    email:'jgomez@empresa.com', color:'#6c2bd9'},
+    {id:3,nombre:'Ana Torres',    login:'atorres', pass:'demo123',  rol:'gerente', deptId:2,    email:'atorres@empresa.com',color:'#0fb97a'},
+    {id:4,nombre:'Pedro Ruiz',    login:'pruiz',   pass:'demo123',  rol:'usuario', deptId:3,    email:'pruiz@empresa.com',  color:'#f0a500'},
+    {id:5,nombre:'María López',   login:'mlopez',  pass:'demo123',  rol:'usuario', deptId:4,    email:'mlopez@empresa.com', color:'#e5404a'},
+    {id:6,nombre:'Carlos Vera',   login:'cvera',   pass:'demo123',  rol:'gerente', deptId:5,    email:'cvera@empresa.com',  color:'#ec4899'},
+    {id:7,nombre:'Sofía Mendoza', login:'smendoza',pass:'demo123',  rol:'usuario', deptId:6,    email:'smendoza@empresa.com',color:'#00c4a0'},
+  ],
+  depts: [
+    {id:1,nombre:'Ventas',           icono:'💼',color:'#3d7fff'},
+    {id:2,nombre:'Recursos Humanos', icono:'👥',color:'#6c2bd9'},
+    {id:3,nombre:'Finanzas',         icono:'💰',color:'#0fb97a'},
+    {id:4,nombre:'Tecnología',       icono:'💻',color:'#f0a500'},
+    {id:5,nombre:'Operaciones',      icono:'⚙️',color:'#e5404a'},
+    {id:6,nombre:'Marketing',        icono:'📢',color:'#ec4899'},
+  ],
+  actividades: [
+    // ── PERIÓDICAS (tipo:'periodica') ──
+    {id:1, tipo:'periodica',periodicidad:'mensual',  diaVencimiento:5,  nombre:'Cierre de ventas mensual',          deptId:1,responsableId:2,prioridad:'alta', estado:'completado', inicio:'2026-01-01',limite:'2026-03-05',cumplimiento:100,desc:'Reporte y cierre de ventas del mes · meta $80,000/mes',  historial:[{mes:'Enero',pct:100,estado:'completado'},{mes:'Febrero',pct:100,estado:'completado'},{mes:'Marzo',pct:80,estado:'en_progreso'}]},
+    {id:2, tipo:'periodica',periodicidad:'mensual',  diaVencimiento:28, nombre:'Auditoría de nómina',                deptId:3,responsableId:4,prioridad:'alta', estado:'completado', inicio:'2026-01-01',limite:'2026-03-28',cumplimiento:100,desc:'Revisión y cuadre de nómina mensual',                     historial:[{mes:'Enero',pct:100,estado:'completado'},{mes:'Febrero',pct:100,estado:'completado'},{mes:'Marzo',pct:100,estado:'completado'}]},
+    {id:3, tipo:'periodica',periodicidad:'mensual',  diaVencimiento:10, nombre:'Reporte de KPIs Tecnología',         deptId:4,responsableId:5,prioridad:'media',estado:'en_progreso',inicio:'2026-01-01',limite:'2026-03-10',cumplimiento:65, desc:'Métricas de uptime, incidencias y rendimiento de sistemas', historial:[{mes:'Enero',pct:100,estado:'completado'},{mes:'Febrero',pct:100,estado:'completado'},{mes:'Marzo',pct:65,estado:'en_progreso'}]},
+    {id:4, tipo:'periodica',periodicidad:'mensual',  diaVencimiento:15, nombre:'Reporte de reclutamiento',           deptId:2,responsableId:3,prioridad:'media',estado:'en_progreso',inicio:'2026-01-01',limite:'2026-03-15',cumplimiento:50, desc:'Vacantes activas, candidatos en proceso y contrataciones',  historial:[{mes:'Enero',pct:100,estado:'completado'},{mes:'Febrero',pct:90,estado:'completado'},{mes:'Marzo',pct:50,estado:'en_progreso'}]},
+    {id:5, tipo:'periodica',periodicidad:'mensual',  diaVencimiento:20, nombre:'Inventario de materiales',           deptId:5,responsableId:6,prioridad:'baja', estado:'pendiente',  inicio:'2026-01-01',limite:'2026-03-20',cumplimiento:0,  desc:'Conteo físico y actualización de inventario operativo',    historial:[{mes:'Enero',pct:100,estado:'completado'},{mes:'Febrero',pct:100,estado:'completado'},{mes:'Marzo',pct:0,estado:'pendiente'}]},
+    {id:6, tipo:'periodica',periodicidad:'mensual',  diaVencimiento:25, nombre:'Reporte de campaña digital',         deptId:6,responsableId:7,prioridad:'alta', estado:'en_progreso',inicio:'2026-01-01',limite:'2026-03-25',cumplimiento:40, desc:'Métricas de alcance, conversión y ROI por canal',           historial:[{mes:'Enero',pct:100,estado:'completado'},{mes:'Febrero',pct:95,estado:'completado'},{mes:'Marzo',pct:40,estado:'en_progreso'}]},
+    {id:7, tipo:'periodica',periodicidad:'trimestral',diaVencimiento:31,nombre:'Revisión de pólizas de seguro',      deptId:3,responsableId:4,prioridad:'media',estado:'completado', inicio:'2026-01-01',limite:'2026-03-31',cumplimiento:100,desc:'Revisión y renovación de coberturas corporativas',          historial:[{mes:'Q1 2026',pct:100,estado:'completado'},{mes:'Q2 2026',pct:0,estado:'pendiente'}]},
+    {id:8, tipo:'periodica',periodicidad:'semanal',   diaVencimiento:5, nombre:'Stand-up Operaciones',               deptId:5,responsableId:6,prioridad:'media',estado:'completado', inicio:'2026-03-01',limite:'2026-03-14',cumplimiento:100,desc:'Reunión semanal de seguimiento operativo',                  historial:[{mes:'Sem 1',pct:100,estado:'completado'},{mes:'Sem 2',pct:100,estado:'completado'},{mes:'Sem 3',pct:60,estado:'en_progreso'}]},
+    // ── ÚNICAS (tipo:'unica') ──
+    {id:9,  tipo:'unica',periodicidad:null,diaVencimiento:null, nombre:'Implementación CRM',          deptId:1,responsableId:2,prioridad:'alta', estado:'en_progreso',inicio:'2026-02-01',limite:'2026-04-01',cumplimiento:80, desc:'Despliegue de Salesforce para equipo de ventas'},
+    {id:10, tipo:'unica',periodicidad:null,diaVencimiento:null, nombre:'Plan de capacitación anual',  deptId:2,responsableId:3,prioridad:'media',estado:'pendiente',  inicio:'2026-04-01',limite:'2026-05-31',cumplimiento:0,  desc:'Diseño y ejecución del programa de desarrollo organizacional'},
+    {id:11, tipo:'unica',periodicidad:null,diaVencimiento:null, nombre:'Presupuesto 2027',            deptId:3,responsableId:4,prioridad:'alta', estado:'pendiente',  inicio:'2026-04-01',limite:'2026-06-30',cumplimiento:0,  desc:'Elaboración del presupuesto anual 2027'},
+    {id:12, tipo:'unica',periodicidad:null,diaVencimiento:null, nombre:'Actualización de servidores', deptId:4,responsableId:5,prioridad:'alta', estado:'en_progreso',inicio:'2026-03-01',limite:'2026-03-30',cumplimiento:75, desc:'Migración a nuevos servidores en la nube'},
+    {id:13, tipo:'unica',periodicidad:null,diaVencimiento:null, nombre:'Manual de onboarding',        deptId:2,responsableId:3,prioridad:'media',estado:'completado', inicio:'2026-01-10',limite:'2026-02-20',cumplimiento:100,desc:'Documentar proceso de integración de nuevos empleados'},
+    {id:14, tipo:'unica',periodicidad:null,diaVencimiento:null, nombre:'Campaña Verano 2026',         deptId:6,responsableId:7,prioridad:'alta', estado:'en_progreso',inicio:'2026-03-01',limite:'2026-06-30',cumplimiento:35, desc:'Campaña digital y offline temporada verano'},
+    {id:15, tipo:'unica',periodicidad:null,diaVencimiento:null, nombre:'Inventario equipo TI',        deptId:4,responsableId:5,prioridad:'baja', estado:'vencido',    inicio:'2026-01-01',limite:'2026-02-15',cumplimiento:40, desc:'Levantamiento de inventario hardware y software'},
+    {id:16, tipo:'unica',periodicidad:null,diaVencimiento:null, nombre:'Optimización de procesos',    deptId:5,responsableId:6,prioridad:'media',estado:'en_progreso',inicio:'2026-02-01',limite:'2026-04-15',cumplimiento:50, desc:'Mapeo y rediseño de procesos operativos clave'},
+  ],
+  proyectos: [
+    {id:1,nombre:'ERP Empresarial',      deptId:4,responsableId:2,estado:'activo',      prioridad:'alta', inicio:'2026-01-01',fin:'2026-12-31',presupuesto:850000,avance:42,color:'#3d7fff',desc:'Implementación completa de sistema ERP para la empresa'},
+    {id:2,nombre:'Expansión CDMX',       deptId:1,responsableId:2,estado:'activo',      prioridad:'alta', inicio:'2026-02-01',fin:'2026-08-31',presupuesto:450000,avance:28,color:'#0fb97a',desc:'Apertura de nueva oficina y equipo de ventas en CDMX'},
+    {id:3,nombre:'Rediseño Web Corp',    deptId:6,responsableId:7,estado:'planificacion',prioridad:'media',inicio:'2026-04-01',fin:'2026-07-31',presupuesto:120000,avance:5, color:'#ec4899',desc:'Rediseño completo del sitio corporativo'},
+    {id:4,nombre:'ISO 9001 Certificación',deptId:5,responsableId:6,estado:'activo',     prioridad:'alta', inicio:'2026-01-15',fin:'2026-09-30',presupuesto:200000,avance:60,color:'#f0a500',desc:'Proceso de certificación ISO 9001:2015'},
+    {id:5,nombre:'App Móvil Clientes',   deptId:4,responsableId:5,estado:'pausado',     prioridad:'media',inicio:'2025-10-01',fin:'2026-06-30',presupuesto:300000,avance:35,color:'#6c2bd9',desc:'Aplicación móvil para autogestión de clientes'},
+  ],
+  subactividades: [
+    // proyecto 1 - ERP
+    {id:1,proyectoId:1,nombre:'Análisis de requerimientos',     responsableId:2,prioridad:'alta', estado:'completado', inicio:'2026-01-01',limite:'2026-01-31',avance:100,desc:'Levantamiento de necesidades por área'},
+    {id:2,proyectoId:1,nombre:'Diseño de arquitectura',         responsableId:5,prioridad:'alta', estado:'completado', inicio:'2026-02-01',limite:'2026-02-28',avance:100,desc:'Arquitectura técnica del sistema'},
+    {id:3,proyectoId:1,nombre:'Desarrollo módulo finanzas',     responsableId:5,prioridad:'alta', estado:'en_progreso',inicio:'2026-03-01',limite:'2026-05-31',avance:55, desc:'Módulo contable y presupuestal'},
+    {id:4,proyectoId:1,nombre:'Desarrollo módulo RRHH',         responsableId:3,prioridad:'media',estado:'en_progreso',inicio:'2026-03-15',limite:'2026-06-30',avance:30, desc:'Nómina, expedientes, vacaciones'},
+    {id:5,proyectoId:1,nombre:'Pruebas y QA',                   responsableId:5,prioridad:'alta', estado:'pendiente',  inicio:'2026-07-01',limite:'2026-09-30',avance:0,  desc:'Testing integral del sistema'},
+    {id:6,proyectoId:1,nombre:'Capacitación usuarios',          responsableId:3,prioridad:'media',estado:'pendiente',  inicio:'2026-10-01',limite:'2026-11-30',avance:0,  desc:'Plan de formación para usuarios finales'},
+    // proyecto 2 - Expansión
+    {id:7,proyectoId:2,nombre:'Búsqueda de inmueble',           responsableId:6,prioridad:'alta', estado:'completado', inicio:'2026-02-01',limite:'2026-02-28',avance:100,desc:'Localización y negociación del espacio'},
+    {id:8,proyectoId:2,nombre:'Adecuación de oficina',          responsableId:6,prioridad:'alta', estado:'en_progreso',inicio:'2026-03-01',limite:'2026-04-30',avance:65, desc:'Remodelación y equipamiento'},
+    {id:9,proyectoId:2,nombre:'Reclutamiento equipo ventas',    responsableId:3,prioridad:'alta', estado:'en_progreso',inicio:'2026-03-01',limite:'2026-05-15',avance:40, desc:'10 ejecutivos de cuenta'},
+    // proyecto 4 - ISO
+    {id:10,proyectoId:4,nombre:'Diagnóstico inicial',           responsableId:6,prioridad:'alta', estado:'completado', inicio:'2026-01-15',limite:'2026-02-15',avance:100,desc:'Gap analysis vs norma ISO'},
+    {id:11,proyectoId:4,nombre:'Documentación de procesos',     responsableId:6,prioridad:'alta', estado:'completado', inicio:'2026-02-16',limite:'2026-04-30',avance:100,desc:'Manuales y procedimientos'},
+    {id:12,proyectoId:4,nombre:'Auditoría interna',             responsableId:1,prioridad:'alta', estado:'en_progreso',inicio:'2026-05-01',limite:'2026-06-30',avance:50, desc:'Verificación de cumplimiento'},
+    {id:13,proyectoId:4,nombre:'Auditoría externa / certificación',responsableId:1,prioridad:'alta',estado:'pendiente',inicio:'2026-07-01',limite:'2026-09-30',avance:0, desc:'Auditoría por organismo certificador'},
+  ],
+  subsubactividades: [
+    {id:1,subactId:3,nombre:'Backend módulo contable',          responsableId:5,estado:'completado',limite:'2026-04-15'},
+    {id:2,subactId:3,nombre:'Integración bancaria',             responsableId:5,estado:'en_progreso',limite:'2026-05-15'},
+    {id:3,subactId:3,nombre:'Reportes financieros',             responsableId:4,estado:'pendiente',  limite:'2026-05-31'},
+    {id:4,subactId:8,nombre:'Planos y diseño interior',         responsableId:6,estado:'completado',limite:'2026-03-10'},
+    {id:5,subactId:8,nombre:'Compra de mobiliario',             responsableId:6,estado:'en_progreso',limite:'2026-04-15'},
+    {id:6,subactId:8,nombre:'Instalación red y telefonía',      responsableId:5,estado:'pendiente',  limite:'2026-04-30'},
+  ],
+  presupuestos: [
+    {id:1,proyectoId:1,tipo:'ingreso',concepto:'Presupuesto aprobado dirección',monto:850000,fecha:'2026-01-05',categoria:'otros',     estado:'aprobado',notas:''},
+    {id:2,proyectoId:1,tipo:'gasto',  concepto:'Licencias ERP',               monto:180000,fecha:'2026-01-15',categoria:'tecnologia', estado:'aprobado',notas:'SAP Business One'},
+    {id:3,proyectoId:1,tipo:'gasto',  concepto:'Consultoría implementación',   monto:240000,fecha:'2026-02-01',categoria:'servicios',  estado:'aprobado',notas:''},
+    {id:4,proyectoId:1,tipo:'gasto',  concepto:'Capacitación equipo TI',       monto:45000, fecha:'2026-02-15',categoria:'personal',   estado:'aprobado',notas:''},
+    {id:5,proyectoId:2,tipo:'ingreso',concepto:'Capital expansión aprobado',   monto:450000,fecha:'2026-02-01',categoria:'otros',      estado:'aprobado',notas:''},
+    {id:6,proyectoId:2,tipo:'gasto',  concepto:'Renta oficina anual',          monto:96000, fecha:'2026-03-01',categoria:'infraestructura',estado:'aprobado',notas:''},
+    {id:7,proyectoId:2,tipo:'gasto',  concepto:'Mobiliario y equipo',          monto:85000, fecha:'2026-03-15',categoria:'materiales', estado:'aprobado',notas:''},
+    {id:8,proyectoId:3,tipo:'ingreso',concepto:'Presupuesto marketing aprobado',monto:120000,fecha:'2026-04-01',categoria:'otros',     estado:'aprobado',notas:''},
+    {id:9,proyectoId:3,tipo:'gasto',  concepto:'Agencia de diseño',            monto:55000, fecha:'2026-04-05',categoria:'servicios',  estado:'pendiente',notas:''},
+    {id:10,proyectoId:4,tipo:'ingreso',concepto:'Presupuesto certificación',   monto:200000,fecha:'2026-01-20',categoria:'otros',      estado:'aprobado',notas:''},
+    {id:11,proyectoId:4,tipo:'gasto',  concepto:'Consultor ISO',               monto:80000, fecha:'2026-01-20',categoria:'servicios',  estado:'aprobado',notas:''},
+    {id:12,proyectoId:4,tipo:'gasto',  concepto:'Organismo certificador',      monto:45000, fecha:'2026-07-01',categoria:'servicios',  estado:'pendiente',notas:''},
+  ],
+  operaciones: [
+    {id:1,proyectoId:1,tipo:'avance', titulo:'Kick-off del proyecto ERP',          desc:'Reunión inicial con todos los stakeholders. Se definieron alcances y responsables.',fecha:'2026-01-10',responsableId:2,monto:0},
+    {id:2,proyectoId:1,tipo:'entrega',titulo:'Entrega análisis de requerimientos', desc:'Documento de requerimientos aprobado por dirección.',fecha:'2026-01-31',responsableId:2,monto:0},
+    {id:3,proyectoId:1,tipo:'pago',   titulo:'Pago licencias SAP',                 desc:'Pago inicial de licencias ERP.',fecha:'2026-02-01',responsableId:4,monto:180000},
+    {id:4,proyectoId:1,tipo:'reunion',titulo:'Sprint review módulo finanzas',      desc:'Revisión de avance 55%. Se identificaron 3 bugs menores.',fecha:'2026-03-20',responsableId:5,monto:0},
+    {id:5,proyectoId:1,tipo:'incidencia',titulo:'Problema integración bancaria',   desc:'API del banco presenta inconsistencias. Se escala a soporte técnico.',fecha:'2026-03-25',responsableId:5,monto:0},
+    {id:6,proyectoId:2,tipo:'avance', titulo:'Contrato de arrendamiento firmado',  desc:'Oficina en Col. Polanco, 350 m². Inicio 1 marzo.',fecha:'2026-02-20',responsableId:6,monto:0},
+    {id:7,proyectoId:2,tipo:'pago',   titulo:'Pago mobiliario y equipo',           desc:'Compra de 20 estaciones de trabajo completas.',fecha:'2026-03-15',responsableId:6,monto:85000},
+    {id:8,proyectoId:4,tipo:'entrega','titulo':'Manual de calidad v1.0',           desc:'Primer borrador revisado y aprobado por dirección.',fecha:'2026-03-01',responsableId:6,monto:0},
+    {id:9,proyectoId:4,tipo:'avance', titulo:'Capacitación en norma ISO',          desc:'60 horas de capacitación completadas para mandos medios.',fecha:'2026-03-10',responsableId:3,monto:0},
+    {id:10,proyectoId:1,tipo:'cambio',titulo:'Cambio de alcance: módulo logística', desc:'Dirección solicita incluir módulo de logística. Impacto: +45 días, +$90,000.',fecha:'2026-03-12',responsableId:2,monto:90000},
+  ],
+  nextId: { users:8, depts:7, actividades:17, proyectos:6, subactividades:14, subsubactividades:7, presupuestos:13, operaciones:11 }
+};
+
+let currentUser = null;
+
+// ──────────────────────────────────────────────
+//  AUTH
+// ──────────────────────────────────────────────
+function doLogin() {
+  try {
+    const u = document.getElementById('login-user').value.trim();
+    const p = document.getElementById('login-pass').value;
+    const found = db.users.find(x => x.login===u && x.pass===p);
+    if (!found) {
+      document.getElementById('login-error').textContent = 'Usuario o contraseña incorrectos.';
+      return;
+    }
+    currentUser = found;
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    initApp();
+  } catch(err) {
+    console.error('Login error:', err);
+    const errEl = document.getElementById('login-error');
+    if (errEl) errEl.textContent = 'Error al iniciar sesión. Intenta de nuevo.';
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key==='Enter') doLogin(); });
+  document.querySelectorAll('.modal-overlay').forEach(o => {
+    o.addEventListener('click', e => { if (e.target===o) o.classList.remove('open'); });
+  });
+});
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').textContent = '';
+}
+
+// ──────────────────────────────────────────────
+//  INIT
+// ──────────────────────────────────────────────
+function initApp() {
+  try {
+    const a = document.getElementById('sb-avatar');
+    if (a) { a.textContent = initials(currentUser.nombre); a.style.background = currentUser.color; }
+    const sbName = document.getElementById('sb-name');
+    const sbRole = document.getElementById('sb-role');
+    if (sbName) sbName.textContent = currentUser.nombre;
+    if (sbRole) sbRole.textContent = rolLabel(currentUser.rol);
+
+    const isAdmin = currentUser.rol === 'admin';
+    document.querySelectorAll('.admin-only').forEach(el => {
+      el.classList.toggle('hidden', !isAdmin);
+    });
+
+    updateBadges();
+    showPage('dashboard');
+  } catch(err) {
+    console.error('initApp error:', err);
+  }
+}
+
+function updateBadges() {
+  const acts = getActividades();
+  const v = acts.filter(a => isVencido(a)||a.estado==='vencido').length;
+  const b = document.getElementById('badge-vencidas');
+  if (v>0) { b.textContent=v; b.classList.remove('hidden'); }
+  else b.classList.add('hidden');
+}
+
+// ──────────────────────────────────────────────
+//  NAV
+// ──────────────────────────────────────────────
+const pageTitles = {
+  dashboard:'Dashboard', actividades:'Actividades', departamentos:'Departamentos',
+  'dept-detalle':'Detalle de Departamento',
+  proyectos:'Proyectos', 'proyecto-detalle':'Detalle de Proyecto',
+  presupuestos:'Presupuestos', operaciones:'Operaciones', reportes:'Reportes', usuarios:'Usuarios'
+};
+
+function showPage(name) {
+  const pageEl = document.getElementById('page-'+name);
+  if (!pageEl) { console.warn('showPage: no element for page-'+name); return; }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  pageEl.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
+  const nav = document.getElementById('nav-'+name);
+  if (nav) nav.classList.add('active');
+  const bc = document.getElementById('topbar-bc');
+  if (bc) bc.innerHTML = `<strong>${pageTitles[name]||name}</strong>`;
+
+  const renders = {
+    dashboard: renderDashboard,
+    actividades: renderActividades,
+    departamentos: renderDeptPage,
+    proyectos: renderProyectos,
+    presupuestos: renderPresupuestos,
+    operaciones: renderOperaciones,
+    reportes: renderReportes,
+    usuarios: renderUsuarios,
+  };
+  if (renders[name]) renders[name]();
+}
+
+// ──────────────────────────────────────────────
+//  HELPERS
+// ──────────────────────────────────────────────
+const today = () => new Date().toISOString().split('T')[0];
+const getDept = id => db.depts.find(d => d.id===id) || {};
+const getUser = id => db.users.find(u => u.id===id) || {nombre:'–', color:'#888'};
+const getProyecto = id => db.proyectos.find(p => p.id===id) || {};
+
+function initials(nombre='?') { return nombre.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+function rolLabel(r) { return {admin:'Administrador',gerente:'Gerente',usuario:'Usuario'}[r]||r; }
+
+function isVencido(a) { return a.estado!=='completado' && a.limite && a.limite < today(); }
+
+function fmtMoney(n) { return '$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:0}); }
+function fmtDate(d)  { if(!d) return '–'; const [y,m,dd]=d.split('-'); return `${dd}/${m}/${y}`; }
+
+function getActividades() {
+  if (currentUser.rol==='admin')   return db.actividades;
+  if (currentUser.rol==='gerente') return db.actividades.filter(a => a.deptId===currentUser.deptId);
+  return db.actividades.filter(a => a.responsableId===currentUser.id);
+}
+
+function getProyectos() {
+  if (currentUser.rol==='admin')   return db.proyectos;
+  if (currentUser.rol==='gerente') return db.proyectos.filter(p => p.deptId===currentUser.deptId||p.responsableId===currentUser.id);
+  return db.proyectos.filter(p => p.responsableId===currentUser.id ||
+    db.subactividades.some(s => s.proyectoId===p.id && s.responsableId===currentUser.id));
+}
+
+function progColor(pct) { return pct>=80?'var(--success)':pct>=50?'var(--warning)':'var(--danger)'; }
+
+function estadoBadge(e) {
+  const map = {pendiente:'b-pending',en_progreso:'b-active',completado:'b-done',vencido:'b-overdue',pausado:'b-paused',planificacion:'b-planning'};
+  const lab = {pendiente:'Pendiente',en_progreso:'En Progreso',completado:'Completado',vencido:'Vencido',pausado:'Pausado',planificacion:'Planificación'};
+  return `<span class="badge ${map[e]||''}">${lab[e]||e}</span>`;
+}
+
+function prioBadge(p) {
+  const map = {alta:'b-alta',media:'b-media',baja:'b-baja'};
+  const lab = {alta:'Alta',media:'Media',baja:'Baja'};
+  return `<span class="badge ${map[p]||''}">${lab[p]||p}</span>`;
+}
+
+function opIcon(tipo) {
+  return {avance:'🟢',incidencia:'🔴',reunion:'🔵',entrega:'✅',cambio:'🟡',pago:'💳'}[tipo]||'⚪';
+}
+
+function notify(msg, type='ok') {
+  const n = document.getElementById('notif');
+  n.textContent = msg; n.className = `notif ${type} show`;
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+
+// ──────────────────────────────────────────────
+//  DASHBOARD
+// ──────────────────────────────────────────────
+function renderDashboard() {
+  const h = new Date().getHours();
+  const greet = h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
+  document.getElementById('dash-title').textContent = `${greet}, ${currentUser.nombre.split(' ')[0]}`;
+  document.getElementById('dash-date').textContent = new Date().toLocaleDateString('es-MX',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  const acts  = getActividades();
+  const proys = getProyectos();
+  const total  = acts.length;
+  const done   = acts.filter(a=>a.estado==='completado').length;
+  const venc   = acts.filter(a=>isVencido(a)||a.estado==='vencido').length;
+  const pProg  = proys.filter(p=>p.estado==='activo').length;
+  const pDone  = proys.filter(p=>p.estado==='completado').length;
+  const budgets= db.presupuestos.filter(b=> proys.some(p=>p.id===b.proyectoId));
+  const totalBudget= budgets.filter(b=>b.tipo==='ingreso').reduce((s,b)=>s+b.monto,0);
+  const gastado= budgets.filter(b=>b.tipo==='gasto' && b.estado==='aprobado').reduce((s,b)=>s+b.monto,0);
+
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-card stat-blue"><div class="stat-val">${total}</div><div class="stat-label">Actividades</div></div>
+    <div class="stat-card stat-green"><div class="stat-val">${done}</div><div class="stat-label">Completadas</div></div>
+    <div class="stat-card stat-red"><div class="stat-val">${venc}</div><div class="stat-label">Vencidas</div></div>
+    <div class="stat-card stat-teal"><div class="stat-val">${proys.length}</div><div class="stat-label">Proyectos</div></div>
+    <div class="stat-card stat-purple"><div class="stat-val">${pProg}</div><div class="stat-label">Activos</div></div>
+    <div class="stat-card stat-yellow"><div class="stat-val">${fmtMoney(gastado)}</div><div class="stat-label">Gasto Proyectos</div></div>
+  `;
+
+  // Mini proyectos
+  document.getElementById('dash-proyectos').innerHTML = proys.slice(0,4).map(p => {
+    const sa = db.subactividades.filter(s=>s.proyectoId===p.id);
+    const d  = getDept(p.deptId);
+    return `<div class="card" style="margin-bottom:10px;cursor:pointer;padding:14px 16px" onclick="openProyectoDetalle(${p.id})">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="width:10px;height:10px;border-radius:50%;background:${p.color};flex-shrink:0"></div>
+        <span style="font-weight:600;font-size:13px;flex:1">${p.nombre}</span>
+        ${estadoBadge(p.estado)}
+      </div>
+      <div class="prog-bar" style="margin-bottom:6px"><div class="prog-fill" style="width:${p.avance}%;background:${p.color}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2)">
+        <span>${d.icono||''} ${d.nombre||''}</span><span>${p.avance}% completado · ${sa.length} actividades</span>
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty-state" style="padding:30px"><p>No hay proyectos</p></div>';
+
+  // Mini actividades
+  const recent = acts.slice(-6).reverse();
+  document.getElementById('dash-actividades').innerHTML = recent.map(a => {
+    const estado = (isVencido(a)&&a.estado!=='completado')?'vencido':a.estado;
+    const d = getDept(a.deptId);
+    return `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div class="color-dot" style="background:${progColor(a.cumplimiento||0)}"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.nombre}</div>
+        <div style="font-size:11px;color:var(--text2)">${d.icono||''} ${d.nombre||''}</div>
+      </div>
+      ${estadoBadge(estado)}
+    </div>`;
+  }).join('') || '<div class="empty-state" style="padding:30px"><p>No hay actividades</p></div>';
+}
+
+// ──────────────────────────────────────────────
+//  ACTIVIDADES  (segmentadas)
+// ──────────────────────────────────────────────
+let actSegActual = 'todas';
+
+function setActSeg(seg) {
+  actSegActual = seg;
+  document.querySelectorAll('.act-seg').forEach(b => b.classList.remove('active'));
+  document.getElementById('seg-'+seg).classList.add('active');
+  // Show/hide periodicidad filter
+  const pf = document.getElementById('fa-period');
+  pf.style.display = seg==='periodicas' ? '' : 'none';
+  renderActividades();
+}
+
+function renderActividades() {
+  const fd = document.getElementById('fa-dept');
+  if (fd.options.length<=1) db.depts.forEach(d => { const o=document.createElement('option'); o.value=d.id; o.textContent=`${d.icono} ${d.nombre}`; fd.appendChild(o); });
+
+  let acts = getActividades();
+  const q    = (document.getElementById('search-act').value||'').toLowerCase();
+  const fdv  = document.getElementById('fa-dept').value;
+  const fsv  = document.getElementById('fa-status').value;
+  const fpv  = document.getElementById('fa-prio').value;
+  const fpev = document.getElementById('fa-period').value;
+
+  // Segment filter
+  if (actSegActual==='periodicas') acts = acts.filter(a=>a.tipo==='periodica');
+  if (actSegActual==='unicas')     acts = acts.filter(a=>a.tipo==='unica'||!a.tipo);
+
+  if (q)    acts = acts.filter(a => a.nombre.toLowerCase().includes(q)||(a.desc||'').toLowerCase().includes(q));
+  if (fdv)  acts = acts.filter(a => a.deptId==fdv);
+  if (fsv==='vencido') acts = acts.filter(a => isVencido(a)||a.estado==='vencido');
+  else if (fsv) acts = acts.filter(a => a.estado===fsv);
+  if (fpv)  acts = acts.filter(a => a.prioridad===fpv);
+  if (fpev) acts = acts.filter(a => a.periodicidad===fpev);
+
+  const canEdit = currentUser.rol!=='usuario';
+
+  if (actSegActual==='periodicas') {
+    renderActividadesPeriodicas(acts, canEdit);
+  } else if (actSegActual==='unicas') {
+    renderActividadesUnicas(acts, canEdit);
+  } else {
+    // "Todas" — show both groups
+    const peric = acts.filter(a=>a.tipo==='periodica');
+    const unic  = acts.filter(a=>a.tipo==='unica'||!a.tipo);
+    let html = '';
+    if (peric.length) {
+      html += `<div style="padding:12px 18px 6px;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">
+        🔁 Actividades Periódicas (${peric.length})
+      </div>`;
+      html += buildActTableRows(peric, canEdit, true);
+    }
+    if (unic.length) {
+      html += `<div style="padding:12px 18px 6px;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)${peric.length?';border-top:2px solid var(--border2)':''}">
+        🎯 Actividades de Una Ocasión (${unic.length})
+      </div>`;
+      html += buildActTableRows(unic, canEdit, false);
+    }
+    document.getElementById('act-table').innerHTML = html ||
+      `<div class="empty-state"><div class="ico">📋</div><h3>Sin resultados</h3><p>Ajusta los filtros o crea una nueva actividad.</p></div>`;
+  }
+}
+
+function renderActividadesPeriodicas(acts, canEdit) {
+  if (!acts.length) {
+    document.getElementById('act-table').innerHTML = `<div class="empty-state"><div class="ico">🔁</div><h3>Sin actividades periódicas</h3><p>Crea una actividad periódica para comenzar.</p></div>`;
+    return;
+  }
+  // Group by department
+  const byDept = {};
+  acts.forEach(a => {
+    const dk = a.deptId||0;
+    if (!byDept[dk]) byDept[dk] = [];
+    byDept[dk].push(a);
+  });
+  let html = '';
+  Object.entries(byDept).forEach(([deptId, items]) => {
+    const d = getDept(+deptId);
+    html += `<div style="padding:10px 18px 6px;font-size:11px;font-weight:700;color:${d.color||'var(--text2)'};text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">
+      ${d.icono||'🏢'} ${d.nombre||'Sin dept'} (${items.length})
+    </div>`;
+    html += `<table style="width:100%;border-collapse:collapse">
+      <thead><tr>
+        <th style="padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">Actividad</th>
+        <th style="padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">Periodicidad</th>
+        <th style="padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">Responsable</th>
+        <th style="padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">Historial</th>
+        <th style="padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">Estado actual</th>
+        <th style="padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">Vence día</th>
+        <th style="padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">Cumpl.</th>
+        <th style="padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;background:var(--surface2);border-bottom:1px solid var(--border)">Acc.</th>
+      </tr></thead><tbody>`;
+    items.forEach(a => {
+      const u = getUser(a.responsableId);
+      const estado = (isVencido(a)&&a.estado!=='completado')?'vencido':a.estado;
+      const pct = a.cumplimiento||0;
+      const hist = a.historial||[];
+      const periodLabel = {semanal:'Semanal',mensual:'Mensual',trimestral:'Trimestral',anual:'Anual'}[a.periodicidad]||a.periodicidad||'–';
+      const vencDia = a.diaVencimiento ? `día ${a.diaVencimiento}` : '–';
+      // Check if today is close to vencimiento
+      const todayD = new Date().getDate();
+      const daysLeft = a.diaVencimiento ? a.diaVencimiento - todayD : null;
+      let vencClass = '';
+      if (daysLeft!==null) {
+        if (daysLeft<0) vencClass='urgente';
+        else if (daysLeft===0) vencClass='hoy';
+      }
+
+      const histDots = hist.map(h => {
+        const hc = h.pct>=80?'var(--success)':h.pct>=50?'var(--warning)':'var(--danger)';
+        const icon = h.estado==='completado'?'✓':h.estado==='en_progreso'?'~':'·';
+        return `<span class="hist-dot" style="background:${hc}" data-tip="${h.mes}: ${h.pct}%">${icon}</span>`;
+      }).join('');
+
+      html += `<tr style="border-bottom:1px solid var(--border)">
+        <td style="padding:12px 14px;max-width:200px">
+          <div style="font-weight:500">${a.nombre}</div>
+          ${a.desc?`<div style="font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${a.desc}</div>`:''}
+        </td>
+        <td style="padding:12px 14px">
+          <span class="chip"><span style="font-size:13px">${{semanal:'📅',mensual:'🗓️',trimestral:'🔄',anual:'📆'}[a.periodicidad]||'🔁'}</span> ${periodLabel}</span>
+        </td>
+        <td style="padding:12px 14px">
+          <span style="display:flex;align-items:center;gap:6px">
+            <span style="width:22px;height:22px;border-radius:50%;background:${u.color};display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${initials(u.nombre)}</span>
+            <span style="font-size:12px">${u.nombre.split(' ')[0]}</span>
+          </span>
+        </td>
+        <td style="padding:12px 14px"><div class="hist-dots">${histDots||'–'}</div></td>
+        <td style="padding:12px 14px">${estadoBadge(estado)}</td>
+        <td style="padding:12px 14px">
+          <span class="venc-tag ${vencClass}">${vencDia}</span>
+        </td>
+        <td style="padding:12px 14px">
+          <div style="display:flex;align-items:center;gap:6px">
+            <div class="prog-bar" style="width:60px"><div class="prog-fill" style="width:${pct}%;background:${progColor(pct)}"></div></div>
+            <span style="font-size:11px;font-weight:700;color:${progColor(pct)}">${pct}%</span>
+          </div>
+        </td>
+        <td style="padding:12px 14px">
+          ${canEdit?`<button class="btn btn-ghost btn-xs" onclick="openModalActividad(${a.id})">✏️</button>
+          <button class="btn btn-danger btn-xs" onclick="delActividad(${a.id})" style="margin-left:3px">✕</button>`:''}
+        </td>
+      </tr>`;
+    });
+    html += `</tbody></table>`;
+  });
+  document.getElementById('act-table').innerHTML = html;
+}
+
+function renderActividadesUnicas(acts, canEdit) {
+  if (!acts.length) {
+    document.getElementById('act-table').innerHTML = `<div class="empty-state"><div class="ico">🎯</div><h3>Sin actividades únicas</h3><p>Crea una actividad de una ocasión para comenzar.</p></div>`;
+    return;
+  }
+  document.getElementById('act-table').innerHTML = `<table style="width:100%;border-collapse:collapse">
+    <thead><tr>
+      <th>Actividad</th><th>Dpto</th><th>Responsable</th><th>Prioridad</th><th>Estado</th><th>Cumplimiento</th><th>Límite</th><th>Acc.</th>
+    </tr></thead>
+    <tbody>${buildActTableRowsInner(acts, canEdit)}</tbody>
+  </table>`;
+}
+
+function buildActTableRows(acts, canEdit, periodic) {
+  return `<table style="width:100%;border-collapse:collapse">
+    <thead><tr>
+      <th>Actividad</th><th>Dpto</th><th>Responsable</th>${periodic?'<th>Periodicidad</th>':''}
+      <th>Prioridad</th><th>Estado</th><th>Cumplimiento</th><th>Límite</th><th>Acc.</th>
+    </tr></thead>
+    <tbody>${buildActTableRowsInner(acts, canEdit, periodic)}</tbody>
+  </table>`;
+}
+
+function buildActTableRowsInner(acts, canEdit, periodic=false) {
+  return acts.map(a => {
+    const d = getDept(a.deptId); const u = getUser(a.responsableId);
+    const estado = (isVencido(a)&&a.estado!=='completado')?'vencido':a.estado;
+    const pct = a.cumplimiento||0;
+    return `<tr>
+      <td style="padding:13px 14px;max-width:220px">
+        <div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.nombre}</div>
+        ${a.desc?`<div style="font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.desc}</div>`:''}
+      </td>
+      <td style="padding:13px 14px"><span style="display:flex;align-items:center;gap:5px;font-size:12px"><span style="color:${d.color}">${d.icono||''}</span>${d.nombre||'–'}</span></td>
+      <td style="padding:13px 14px"><span style="display:flex;align-items:center;gap:6px">
+        <span style="width:22px;height:22px;border-radius:50%;background:${u.color};display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${initials(u.nombre)}</span>
+        <span style="font-size:12px">${u.nombre}</span></span></td>
+      ${periodic?`<td style="padding:13px 14px"><span class="chip">${{semanal:'📅',mensual:'🗓️',trimestral:'🔄',anual:'📆'}[a.periodicidad]||'🔁'} ${a.periodicidad||'–'}</span></td>`:''}
+      <td style="padding:13px 14px">${prioBadge(a.prioridad)}</td>
+      <td style="padding:13px 14px">${estadoBadge(estado)}</td>
+      <td style="padding:13px 14px">
+        <div style="display:flex;align-items:center;gap:7px">
+          <div class="prog-bar" style="width:70px"><div class="prog-fill" style="width:${pct}%;background:${progColor(pct)}"></div></div>
+          <span style="font-size:11px;font-weight:600;color:${progColor(pct)}">${pct}%</span>
+        </div>
+      </td>
+      <td style="padding:13px 14px;font-size:11px;color:var(--text2)">${fmtDate(a.limite)}</td>
+      <td style="padding:13px 14px">${canEdit?`<button class="btn btn-ghost btn-xs" onclick="openModalActividad(${a.id})">✏️</button>
+        <button class="btn btn-danger btn-xs" onclick="delActividad(${a.id})" style="margin-left:4px">✕</button>`:''}</td>
+    </tr>`;
+  }).join('');
+}
+
+function toggleTipoFields() {
+  const isPer = document.getElementById('ma-tipo-periodica').checked;
+  document.getElementById('ma-periodic-fields').style.display = isPer ? 'block' : 'none';
+}
+
+function openModalActividad(id) {
+  document.getElementById('ma-dept').innerHTML = db.depts.map(d=>`<option value="${d.id}">${d.icono} ${d.nombre}</option>`).join('');
+  document.getElementById('ma-resp').innerHTML = db.users.map(u=>`<option value="${u.id}">${u.nombre}</option>`).join('');
+  if (id) {
+    const a = db.actividades.find(x=>x.id===id);
+    document.getElementById('ma-title').textContent='Editar Actividad';
+    document.getElementById('ma-id').value=id;
+    document.getElementById('ma-nombre').value=a.nombre;
+    document.getElementById('ma-dept').value=a.deptId;
+    document.getElementById('ma-resp').value=a.responsableId;
+    document.getElementById('ma-prio').value=a.prioridad;
+    document.getElementById('ma-estado').value=a.estado;
+    document.getElementById('ma-inicio').value=a.inicio||'';
+    document.getElementById('ma-limite').value=a.limite||'';
+    document.getElementById('ma-cumpl').value=a.cumplimiento||0;
+    document.getElementById('ma-desc').value=a.desc||'';
+    const isPer = a.tipo==='periodica';
+    document.getElementById('ma-tipo-periodica').checked = isPer;
+    document.getElementById('ma-tipo-unica').checked = !isPer;
+    document.getElementById('ma-periodic-fields').style.display = isPer?'block':'none';
+    if (isPer) {
+      document.getElementById('ma-periodicidad').value=a.periodicidad||'mensual';
+      document.getElementById('ma-dia-venc').value=a.diaVencimiento||'';
+    }
+  } else {
+    document.getElementById('ma-title').textContent='Nueva Actividad';
+    ['ma-id','ma-nombre','ma-desc'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('ma-prio').value='media'; document.getElementById('ma-estado').value='pendiente';
+    document.getElementById('ma-inicio').value=today(); document.getElementById('ma-limite').value='';
+    document.getElementById('ma-cumpl').value='0';
+    document.getElementById('ma-tipo-unica').checked=true; document.getElementById('ma-tipo-periodica').checked=false;
+    document.getElementById('ma-periodic-fields').style.display='none';
+    document.getElementById('ma-dia-venc').value='';
+    if (currentUser.deptId) document.getElementById('ma-dept').value=currentUser.deptId;
+  }
+  openModal('modal-actividad');
+}
+
+function saveActividad() {
+  const nombre=document.getElementById('ma-nombre').value.trim();
+  const deptId=+document.getElementById('ma-dept').value;
+  const respId=+document.getElementById('ma-resp').value;
+  const limite=document.getElementById('ma-limite').value;
+  if (!nombre||!deptId||!respId||!limite) { notify('Completa los campos requeridos.','err'); return; }
+  const isPer = document.getElementById('ma-tipo-periodica').checked;
+  const obj={ nombre,deptId,responsableId:respId,prioridad:document.getElementById('ma-prio').value,
+    estado:document.getElementById('ma-estado').value,inicio:document.getElementById('ma-inicio').value,
+    limite,cumplimiento:Math.min(100,Math.max(0,+document.getElementById('ma-cumpl').value||0)),
+    desc:document.getElementById('ma-desc').value.trim(),
+    tipo: isPer?'periodica':'unica',
+    periodicidad: isPer?document.getElementById('ma-periodicidad').value:null,
+    diaVencimiento: isPer?(+document.getElementById('ma-dia-venc').value||null):null,
+  };
+  const id=+document.getElementById('ma-id').value;
+  if (id) { const idx=db.actividades.findIndex(x=>x.id===id); db.actividades[idx]={...db.actividades[idx],...obj}; notify('Actividad actualizada ✓'); }
+  else { obj.id=db.nextId.actividades++; obj.historial=[]; db.actividades.push(obj); notify('Actividad creada ✓'); }
+  closeModal('modal-actividad'); renderActividades(); updateBadges();
+}
+
+function delActividad(id) {
+  if (!confirm('¿Eliminar esta actividad?')) return;
+  db.actividades=db.actividades.filter(a=>a.id!==id); notify('Actividad eliminada.','err'); renderActividades(); updateBadges();
+}
+
+// ──────────────────────────────────────────────
+//  DEPARTAMENTOS
+// ──────────────────────────────────────────────
+function renderDeptPage() {
+  const acts = getActividades();
+  document.getElementById('dept-grid').innerHTML = db.depts.map(d => {
+    const da    = acts.filter(a => a.deptId === d.id);
+    const done  = da.filter(a => a.estado === 'completado').length;
+    const venc  = da.filter(a => isVencido(a) || a.estado === 'vencido').length;
+    const pct   = da.length ? Math.round(done / da.length * 100) : 0;
+    const proys = db.proyectos.filter(p => p.deptId === d.id);
+    const resps = db.users.filter(u => u.deptId === d.id);
+    const c     = progColor(pct);
+    return `
+    <div class="card card-clickable" onclick="openDeptDetalle(${d.id})" style="border-top:3px solid ${d.color}">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:12px;background:${d.color}18;color:${d.color};display:flex;align-items:center;justify-content:center;font-size:22px">${d.icono}</div>
+          <div>
+            <div style="font-family:var(--heading);font-size:17px;font-weight:700;color:var(--text)">${d.nombre}</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:2px">${resps.length} miembro${resps.length!==1?'s':''} · ${proys.length} proyecto${proys.length!==1?'s':''} · ${da.length} actividades</div>
+          </div>
+        </div>
+        <span style="font-family:var(--heading);font-size:26px;font-weight:800;color:${c}">${pct}%</span>
+      </div>
+      <div class="prog-bar" style="height:8px;margin-bottom:12px">
+        <div class="prog-fill" style="width:${pct}%;background:${c}"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="chip">✅ ${done} completadas</span>
+        <span class="chip">🔄 ${da.filter(a=>a.estado==='en_progreso').length} en progreso</span>
+        <span class="chip">⏳ ${da.filter(a=>a.estado==='pendiente').length} pendientes</span>
+        ${venc ? `<span class="badge b-overdue">⚠ ${venc} vencida${venc!==1?'s':''}</span>` : ''}
+      </div>
+      ${resps.length ? `<div style="display:flex;gap:5px;flex-wrap:wrap">${resps.map(u=>`
+        <span style="display:flex;align-items:center;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;font-size:11px">
+          <span style="width:16px;height:16px;border-radius:50%;background:${u.color};display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${initials(u.nombre)}</span>
+          ${u.nombre.split(' ')[0]}</span>`).join('')}
+      </div>` : ''}
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--accent);font-weight:500">
+        Ver detalle y cronograma →
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── DETALLE DEPARTAMENTO ────────────────────────
+let deptDetalleId = null;
+
+function openDeptDetalle(id) {
+  deptDetalleId = id;
+  showPage('dept-detalle');
+  renderDeptDetalle(id);
+}
+
+function renderDeptDetalle(id) {
+  const d     = db.depts.find(x => x.id === id);
+  if (!d) return;
+  const acts  = getActividades().filter(a => a.deptId === id);
+  const proys = db.proyectos.filter(p => p.deptId === id);
+  const resps = db.users.filter(u => u.deptId === id);
+  const done  = acts.filter(a => a.estado === 'completado').length;
+  const venc  = acts.filter(a => isVencido(a) || a.estado === 'vencido').length;
+  const pct   = acts.length ? Math.round(done / acts.length * 100) : 0;
+  const pericActs = acts.filter(a => a.tipo === 'periodica');
+  const unicaActs = acts.filter(a => a.tipo === 'unica' || !a.tipo);
+
+  document.getElementById('dd-title').innerHTML =
+    `<span style="color:${d.color}">${d.icono}</span> ${d.nombre}`;
+  document.getElementById('dd-sub').textContent =
+    `${resps.length} miembros · ${proys.length} proyectos · ${acts.length} actividades`;
+  document.getElementById('dd-actions').innerHTML = `
+    <button class="btn btn-primary btn-sm" onclick="openModalActividad()">+ Actividad</button>
+  `;
+
+  // ── Summary stats
+  const statsHTML = `
+    <div class="stats-grid" style="margin-bottom:22px">
+      <div class="stat-card stat-blue"><div class="stat-val">${acts.length}</div><div class="stat-label">Total actividades</div></div>
+      <div class="stat-card stat-green"><div class="stat-val">${done}</div><div class="stat-label">Completadas</div></div>
+      <div class="stat-card stat-purple"><div class="stat-val">${acts.filter(a=>a.estado==='en_progreso').length}</div><div class="stat-label">En progreso</div></div>
+      <div class="stat-card stat-yellow"><div class="stat-val">${pericActs.length}</div><div class="stat-label">Periódicas</div></div>
+      <div class="stat-card stat-teal"><div class="stat-val">${unicaActs.length}</div><div class="stat-label">Únicas</div></div>
+      <div class="stat-card ${pct>=80?'stat-green':pct>=50?'stat-yellow':'stat-red'}">
+        <div class="stat-val" style="color:${progColor(pct)}">${pct}%</div>
+        <div class="stat-label">Cumplimiento</div>
+      </div>
+    </div>`;
+
+  // ── Tabs
+  const tabsHTML = `
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'dd-tab-gantt')">📅 Cronograma Gantt</button>
+      <button class="tab-btn" onclick="switchTab(this,'dd-tab-periodicas')">🔁 Periódicas (${pericActs.length})</button>
+      <button class="tab-btn" onclick="switchTab(this,'dd-tab-unicas')">🎯 Únicas (${unicaActs.length})</button>
+      <button class="tab-btn" onclick="switchTab(this,'dd-tab-proyectos')">◈ Proyectos (${proys.length})</button>
+      <button class="tab-btn" onclick="switchTab(this,'dd-tab-equipo')">👥 Equipo (${resps.length})</button>
+    </div>
+
+    <!-- GANTT DEPARTAMENTO -->
+    <div class="tab-panel active" id="dd-tab-gantt">
+      ${renderGanttDept(id)}
+    </div>
+
+    <!-- PERIÓDICAS -->
+    <div class="tab-panel" id="dd-tab-periodicas">
+      ${renderDeptActTable(pericActs, true)}
+    </div>
+
+    <!-- ÚNICAS -->
+    <div class="tab-panel" id="dd-tab-unicas">
+      ${renderDeptActTable(unicaActs, false)}
+    </div>
+
+    <!-- PROYECTOS DEL DPTO -->
+    <div class="tab-panel" id="dd-tab-proyectos">
+      ${renderDeptProyectos(proys, d)}
+    </div>
+
+    <!-- EQUIPO -->
+    <div class="tab-panel" id="dd-tab-equipo">
+      ${renderDeptEquipo(resps, id)}
+    </div>
+  `;
+
+  document.getElementById('dd-content').innerHTML = statsHTML + tabsHTML;
+}
+
+// ── Gantt de actividades del departamento ──────
+function renderGanttDept(deptId) {
+  const d    = db.depts.find(x => x.id === deptId);
+  if (!d) return '<div class="empty-state"><p>Departamento no encontrado.</p></div>';
+
+  // Only activities that have both inicio and limite set
+  const acts = getActividades().filter(a => a.deptId === deptId && a.inicio && a.limite);
+
+  if (!acts.length) {
+    return `<div class="empty-state"><div class="ico">📅</div><h3>Sin actividades con fechas</h3>
+      <p>Asigna fechas de inicio y límite a las actividades para verlas en el cronograma.</p></div>`;
+  }
+
+  // Determine date range from all activities
+  const timestamps = acts.flatMap(a => [+new Date(a.inicio), +new Date(a.limite)]);
+  const rawStart = new Date(Math.min(...timestamps));
+  const rawEnd   = new Date(Math.max(...timestamps));
+  // Pad range by a few days on each side
+  const rangeStart = new Date(rawStart); rangeStart.setDate(rangeStart.getDate() - 3);
+  const rangeEnd   = new Date(rawEnd);   rangeEnd.setDate(rangeEnd.getDate() + 5);
+  const totalMs    = Math.max(1, rangeEnd - rangeStart);
+
+  const todayD   = new Date(today());
+  const ROW_H    = 42;
+  const LABEL_W  = 220;
+  const CHART_W  = 700;
+  const HEADER_H = 56;
+  const PAD      = 14;
+  const svgH     = HEADER_H + acts.length * ROW_H + PAD * 2;
+  const svgW     = LABEL_W + CHART_W + 100;
+
+  // Count periodic for info chip
+  const periodicCount = acts.filter(a => a.tipo === 'periodica').length;
+
+  // Month grid lines and labels
+  const months = [];
+  let cur = new Date(rangeStart.getFullYear(), rangeStart.getMonth(), 1);
+  while (cur <= rangeEnd) {
+    const px = LABEL_W + ((cur - rangeStart) / totalMs) * CHART_W;
+    months.push({ label: cur.toLocaleDateString('es-MX',{month:'short',year:'2-digit'}), x: px });
+    cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
+  }
+  const gridLines   = months.map(m =>
+    `<line x1="${m.x.toFixed(1)}" y1="${HEADER_H}" x2="${m.x.toFixed(1)}" y2="${svgH - PAD}" stroke="rgba(30,35,64,.07)" stroke-width="1"/>`
+  ).join('');
+  const monthLabels = months.map(m =>
+    `<text x="${(m.x+4).toFixed(1)}" y="${HEADER_H - 10}" font-size="10" fill="#9aa3bf" font-family="DM Sans,sans-serif">${m.label}</text>`
+  ).join('');
+
+  // Today vertical line
+  const todayPx = LABEL_W + Math.min(1, Math.max(0, (todayD - rangeStart) / totalMs)) * CHART_W;
+  const todayLine = (todayPx >= LABEL_W && todayPx <= LABEL_W + CHART_W) ? `
+    <line x1="${todayPx.toFixed(1)}" y1="${HEADER_H - 4}" x2="${todayPx.toFixed(1)}" y2="${svgH - PAD}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3" opacity=".7"/>
+    <rect x="${(todayPx - 18).toFixed(1)}" y="${HEADER_H - 22}" width="36" height="16" rx="4" fill="#dc2626"/>
+    <text x="${todayPx.toFixed(1)}" y="${HEADER_H - 10}" font-size="9" fill="white" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700">HOY</text>
+  ` : '';
+
+  // Legend row
+  const legend = `
+    <rect x="${LABEL_W}"     y="10" width="12" height="12" rx="3" fill="#059669"/>
+    <text x="${LABEL_W+16}"  y="20" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">Completado</text>
+    <rect x="${LABEL_W+95}"  y="10" width="12" height="12" rx="3" fill="${d.color}"/>
+    <text x="${LABEL_W+111}" y="20" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">En progreso</text>
+    <rect x="${LABEL_W+200}" y="10" width="12" height="12" rx="3" fill="#9aa3bf"/>
+    <text x="${LABEL_W+216}" y="20" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">Pendiente</text>
+    <rect x="${LABEL_W+285}" y="10" width="12" height="12" rx="3" fill="#dc2626"/>
+    <text x="${LABEL_W+301}" y="20" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">Vencido</text>
+    <text x="${LABEL_W+370}" y="20" font-size="10" fill="${d.color}" font-family="DM Sans,sans-serif" font-weight="600">&#8635; Periodica  &#9675; Unica</text>
+  `;
+
+  // Sort: periódicas first, then únicas; within each by start date
+  const sorted = [...acts].sort((a, b) => {
+    const ta = a.tipo === 'periodica' ? 0 : 1;
+    const tb = b.tipo === 'periodica' ? 0 : 1;
+    if (ta !== tb) return ta - tb;
+    return new Date(a.inicio) - new Date(b.inicio);
+  });
+
+  // Build rows
+  let prevType = null;
+  const rowsSVG = sorted.map((a, i) => {
+    const rowY   = HEADER_H + i * ROW_H;
+    const aStart = new Date(a.inicio);
+    const aEnd   = new Date(a.limite);
+
+    // Bar position
+    const barLeft = LABEL_W + Math.max(0, (aStart - rangeStart) / totalMs) * CHART_W;
+    const barRaw  = ((aEnd - aStart) / totalMs) * CHART_W;
+    const barW    = Math.max(10, Math.min(LABEL_W + CHART_W - barLeft, barRaw));
+    const pct     = Math.max(0, Math.min(100, a.cumplimiento || 0));
+    const fillW   = barW * pct / 100;
+
+    // Color by status
+    const effectiveEstado = (isVencido(a) && a.estado !== 'completado') ? 'vencido' : a.estado;
+    const barColor = effectiveEstado === 'completado' ? '#059669'
+                   : effectiveEstado === 'en_progreso' ? d.color
+                   : effectiveEstado === 'vencido'     ? '#dc2626'
+                   : '#9aa3bf';
+
+    const rowBg  = i % 2 === 0 ? 'rgba(30,35,64,.025)' : 'transparent';
+    const lbl    = a.nombre.length > 26 ? a.nombre.slice(0, 25) + '…' : a.nombre;
+    const u      = getUser(a.responsableId);
+    const isPer  = a.tipo === 'periodica';
+
+    // Separator line between type groups
+    let sepSVG = '';
+    if (prevType !== null && a.tipo !== prevType) {
+      sepSVG = `<line x1="0" y1="${rowY}" x2="${svgW}" y2="${rowY}" stroke="rgba(30,35,64,.10)" stroke-width="1" stroke-dasharray="3,3"/>`;
+    }
+    prevType = a.tipo;
+
+    return `
+      ${sepSVG}
+      <rect x="0" y="${rowY}" width="${svgW}" height="${ROW_H}" fill="${rowBg}"/>
+      <text x="8" y="${rowY + 15}" font-size="10" fill="${isPer ? d.color : '#9aa3bf'}" font-weight="700">${isPer ? '&#8635;' : '&#9675;'}</text>
+      <text x="22" y="${rowY + ROW_H / 2 + 4}" font-size="11.5" fill="#1e2340" font-family="DM Sans,sans-serif" font-weight="500">${lbl}</text>
+      <circle cx="${LABEL_W - 15}" cy="${rowY + ROW_H / 2}" r="8" fill="${u.color || '#9aa3bf'}" opacity=".85"/>
+      <text x="${LABEL_W - 15}" y="${rowY + ROW_H / 2 + 3}" font-size="7.5" fill="white" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700">${initials(u.nombre || '?')}</text>
+      <rect x="${barLeft.toFixed(1)}" y="${rowY + 9}" width="${barW.toFixed(1)}" height="${ROW_H - 18}" rx="5" fill="${barColor}" opacity=".14"/>
+      <rect x="${barLeft.toFixed(1)}" y="${rowY + 9}" width="${Math.max(0, fillW).toFixed(1)}" height="${ROW_H - 18}" rx="5" fill="${barColor}" opacity=".90"/>
+      <text x="${(barLeft + barW + 5).toFixed(1)}" y="${rowY + ROW_H / 2 + 4}" font-size="10" fill="${barColor}" font-family="DM Sans,sans-serif" font-weight="700">${pct}%</text>
+    `;
+  }).join('');
+
+  // Vertical separator between labels and chart area
+  const sepLine = `<line x1="${LABEL_W}" y1="${HEADER_H}" x2="${LABEL_W}" y2="${svgH - PAD}" stroke="rgba(30,35,64,.12)" stroke-width="1"/>`;
+
+  // Compose final HTML
+  const rangeLabel = `${fmtDate(rangeStart.toISOString().split('T')[0])} &rarr; ${fmtDate(rangeEnd.toISOString().split('T')[0])}`;
+
+  return `
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <span style="font-size:13px;color:var(--text2)">Rango: <strong style="color:var(--text)">${rangeLabel}</strong></span>
+      <span class="chip">📋 ${acts.length} actividades</span>
+      <span class="chip" style="color:${d.color}">&#8635; ${periodicCount} periódicas</span>
+      <span class="chip">🎯 ${acts.length - periodicCount} únicas</span>
+    </div>
+    <div class="gantt-svg-wrap">
+      <svg width="${svgW}" height="${svgH}" style="min-width:${svgW}px;display:block">
+        <rect width="${svgW}" height="${svgH}" fill="#ffffff" rx="6"/>
+        ${legend}
+        ${gridLines}
+        ${monthLabels}
+        ${rowsSVG}
+        ${todayLine}
+        ${sepLine}
+      </svg>
+    </div>`;
+}
+
+// ── Tabla actividades en detalle dept ──────────
+function renderDeptActTable(acts, periodic) {
+  if (!acts.length) return `<div class="empty-state"><div class="ico">${periodic?'🔁':'🎯'}</div><h3>Sin actividades ${periodic?'periódicas':'únicas'}</h3></div>`;
+  const canEdit = currentUser.rol !== 'usuario';
+  const rows = acts.map(a => {
+    const u = getUser(a.responsableId);
+    const estado = (isVencido(a)&&a.estado!=='completado')?'vencido':a.estado;
+    const pct = a.cumplimiento||0;
+    const hist = a.historial||[];
+    const histDots = hist.map(h => {
+      const hc = h.pct>=80?'#059669':h.pct>=50?'#d97706':'#dc2626';
+      return `<span class="hist-dot" style="background:${hc}" data-tip="${h.mes}: ${h.pct}%">${h.estado==='completado'?'✓':h.estado==='en_progreso'?'~':'·'}</span>`;
+    }).join('');
+    return `<tr>
+      <td style="padding:12px 14px;font-weight:500">${a.nombre}${a.desc?`<div style="font-size:11px;color:var(--muted);margin-top:2px">${a.desc}</div>`:''}</td>
+      ${periodic?`<td style="padding:12px 14px"><span class="chip">${{semanal:'📅',mensual:'🗓️',trimestral:'🔄',anual:'📆'}[a.periodicidad]||'🔁'} ${a.periodicidad||'–'}</span></td>`:''}
+      ${periodic?`<td style="padding:12px 14px"><span class="venc-tag">día ${a.diaVencimiento||'–'}</span></td>`:''}
+      <td style="padding:12px 14px">
+        <span style="display:flex;align-items:center;gap:6px">
+          <span style="width:22px;height:22px;border-radius:50%;background:${u.color};display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${initials(u.nombre)}</span>
+          <span style="font-size:12px">${u.nombre}</span>
+        </span>
+      </td>
+      <td style="padding:12px 14px">${prioBadge(a.prioridad)}</td>
+      <td style="padding:12px 14px">${estadoBadge(estado)}</td>
+      <td style="padding:12px 14px">
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="prog-bar" style="width:70px"><div class="prog-fill" style="width:${pct}%;background:${progColor(pct)}"></div></div>
+          <span style="font-size:11px;font-weight:700;color:${progColor(pct)}">${pct}%</span>
+        </div>
+      </td>
+      ${periodic?`<td style="padding:12px 14px"><div class="hist-dots">${histDots||'–'}</div></td>`:''}
+      <td style="padding:12px 14px;font-size:11px;color:var(--text2)">${fmtDate(a.limite)}</td>
+      <td style="padding:12px 14px">
+        ${canEdit?`<button class="btn btn-ghost btn-xs" onclick="openModalActividad(${a.id})">✏️</button>
+        <button class="btn btn-danger btn-xs" onclick="delActividad(${a.id})" style="margin-left:3px">✕</button>`:''}
+      </td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="table-wrap"><table>
+    <thead><tr>
+      <th>Actividad</th>
+      ${periodic?'<th>Periodicidad</th><th>Vence día</th>':''}
+      <th>Responsable</th><th>Prioridad</th><th>Estado</th><th>Cumplimiento</th>
+      ${periodic?'<th>Historial</th>':''}
+      <th>Límite</th><th>Acc.</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+// ── Proyectos del dpto en detalle ──────────────
+function renderDeptProyectos(proys, d) {
+  if (!proys.length) return `<div class="empty-state"><div class="ico">◈</div><h3>Sin proyectos</h3><p>No hay proyectos asignados a este departamento.</p></div>`;
+  return `<div class="grid-2">${proys.map(p => {
+    const sa = db.subactividades.filter(s=>s.proyectoId===p.id);
+    const done2 = sa.filter(s=>s.estado==='completado').length;
+    const bud  = db.presupuestos.filter(b=>b.proyectoId===p.id);
+    const ing  = bud.filter(b=>b.tipo==='ingreso').reduce((s,b)=>s+b.monto,0);
+    return `<div class="card card-clickable" onclick="openProyectoDetalle(${p.id})" style="border-left:4px solid ${p.color}">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <span class="color-dot" style="background:${p.color}"></span>
+        <span style="font-family:var(--heading);font-size:15px;font-weight:700;flex:1">${p.nombre}</span>
+        ${estadoBadge(p.estado)}
+      </div>
+      <div class="prog-bar" style="margin-bottom:8px"><div class="prog-fill" style="width:${p.avance}%;background:${p.color}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2)">
+        <span>${fmtDate(p.inicio)} → ${fmtDate(p.fin)}</span>
+        <span style="font-weight:700;color:${p.color}">${p.avance}% · ${done2}/${sa.length} act.</span>
+      </div>
+      ${ing?`<div style="font-size:11px;color:var(--muted);margin-top:6px">Presupuesto: <strong style="color:var(--text)">${fmtMoney(ing)}</strong></div>`:''}
+    </div>`;
+  }).join('')}</div>`;
+}
+
+// ── Equipo del dpto ─────────────────────────────
+function renderDeptEquipo(resps, deptId) {
+  if (!resps.length) return `<div class="empty-state"><div class="ico">👥</div><h3>Sin miembros</h3><p>Asigna usuarios a este departamento desde Administración → Usuarios.</p></div>`;
+  const acts = getActividades().filter(a=>a.deptId===deptId);
+  return `<div class="grid-3">${resps.map(u => {
+    const ua = acts.filter(a=>a.responsableId===u.id);
+    const done = ua.filter(a=>a.estado==='completado').length;
+    const pct  = ua.length ? Math.round(done/ua.length*100) : 0;
+    return `<div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div style="width:44px;height:44px;border-radius:50%;background:${u.color};display:flex;align-items:center;justify-content:center;font-family:var(--heading);font-size:16px;font-weight:700;color:#fff;flex-shrink:0">${initials(u.nombre)}</div>
+        <div>
+          <div style="font-weight:600;font-size:14px">${u.nombre}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px">${{admin:'Administrador',gerente:'Gerente',usuario:'Usuario'}[u.rol]||u.rol}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="chip">📋 ${ua.length} actividades</span>
+        <span class="chip">✅ ${done} completadas</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${progColor(pct)}"></div></div>
+      <div style="font-size:11px;color:${progColor(pct)};font-weight:700;text-align:right;margin-top:4px">${pct}% cumplimiento</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function openModalDept() { openModal('modal-dept'); }
+function saveDept() {
+  const nombre=document.getElementById('md-nombre').value.trim();
+  if (!nombre) { notify('Escribe un nombre.','err'); return; }
+  db.depts.push({ id:db.nextId.depts++, nombre, icono:document.getElementById('md-icono').value||'🏢', color:document.getElementById('md-color').value });
+  notify('Departamento creado ✓'); closeModal('modal-dept'); renderDeptPage();
+}
+
+// ──────────────────────────────────────────────
+//  PROYECTOS LISTA
+// ──────────────────────────────────────────────
+function renderProyectos() {
+  const fp = document.getElementById('fp-dept');
+  if (fp.options.length<=1) db.depts.forEach(d=>{ const o=document.createElement('option'); o.value=d.id; o.textContent=`${d.icono} ${d.nombre}`; fp.appendChild(o); });
+
+  let proys = getProyectos();
+  const q    = (document.getElementById('search-proy').value||'').toLowerCase();
+  const fsv  = document.getElementById('fp-status').value;
+  const fdv  = document.getElementById('fp-dept').value;
+
+  if (q)   proys = proys.filter(p=>p.nombre.toLowerCase().includes(q)||(p.desc||'').toLowerCase().includes(q));
+  if (fsv) proys = proys.filter(p=>p.estado===fsv);
+  if (fdv) proys = proys.filter(p=>p.deptId==fdv);
+
+  const total   = proys.length;
+  const activos = proys.filter(p=>p.estado==='activo').length;
+  const done    = proys.filter(p=>p.estado==='completado').length;
+  const budgets = db.presupuestos.filter(b=>proys.some(p=>p.id===b.proyectoId));
+  const totalP  = budgets.filter(b=>b.tipo==='ingreso').reduce((s,b)=>s+b.monto,0);
+  const gastado = budgets.filter(b=>b.tipo==='gasto'&&b.estado==='aprobado').reduce((s,b)=>s+b.monto,0);
+
+  document.getElementById('proy-stats').innerHTML = `
+    <div class="stat-card stat-teal"><div class="stat-val">${total}</div><div class="stat-label">Total proyectos</div></div>
+    <div class="stat-card stat-blue"><div class="stat-val">${activos}</div><div class="stat-label">Activos</div></div>
+    <div class="stat-card stat-green"><div class="stat-val">${done}</div><div class="stat-label">Completados</div></div>
+    <div class="stat-card stat-yellow"><div class="stat-val">${fmtMoney(totalP)}</div><div class="stat-label">Presupuesto total</div></div>
+    <div class="stat-card stat-red"><div class="stat-val">${fmtMoney(gastado)}</div><div class="stat-label">Gasto acumulado</div></div>
+  `;
+
+  document.getElementById('proy-grid').innerHTML = proys.length ? proys.map(p => {
+    const sa = db.subactividades.filter(s=>s.proyectoId===p.id);
+    const done2 = sa.filter(s=>s.estado==='completado').length;
+    const d = getDept(p.deptId); const u = getUser(p.responsableId);
+    const budgP  = db.presupuestos.filter(b=>b.proyectoId===p.id);
+    const ingreso = budgP.filter(b=>b.tipo==='ingreso').reduce((s,b)=>s+b.monto,0);
+    const gasto  = budgP.filter(b=>b.tipo==='gasto'&&b.estado==='aprobado').reduce((s,b)=>s+b.monto,0);
+    const bpct   = ingreso>0?Math.min(100,Math.round(gasto/ingreso*100)):0;
+    return `<div class="project-card" onclick="openProyectoDetalle(${p.id})">
+      <div class="project-card-color-bar" style="background:${p.color}"></div>
+      <div class="project-card-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          ${estadoBadge(p.estado)} ${prioBadge(p.prioridad)}
+        </div>
+        <div class="project-name">${p.nombre}</div>
+        <div class="project-dept">${d.icono||''} ${d.nombre||''} · PM: ${u.nombre.split(' ')[0]}</div>
+      </div>
+      <div class="project-card-body">
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px">
+            <span>Avance del proyecto</span><span style="font-weight:700;color:${progColor(p.avance)}">${p.avance}%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${p.avance}%;background:${p.color}"></div></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip">📋 ${sa.length} actividades</span>
+          <span class="chip">✅ ${done2}/${sa.length}</span>
+          ${ingreso>0?`<span class="chip" style="${bpct>90?'color:var(--danger)':''}">💰 ${bpct}% gasto</span>`:''}
+        </div>
+      </div>
+      <div class="project-card-footer">
+        <span style="font-size:11px;color:var(--text2)">📅 ${fmtDate(p.inicio)} → ${fmtDate(p.fin)}</span>
+        ${ingreso>0?`<span style="font-size:11px;color:var(--text2);margin-left:auto">${fmtMoney(ingreso)}</span>`:''}
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty-state"><div class="ico">◈</div><h3>Sin proyectos</h3><p>Crea el primer proyecto.</p></div>`;
+}
+
+function openModalProyecto(id) {
+  document.getElementById('mp-dept').innerHTML = db.depts.map(d=>`<option value="${d.id}">${d.icono} ${d.nombre}</option>`).join('');
+  document.getElementById('mp-resp').innerHTML = db.users.map(u=>`<option value="${u.id}">${u.nombre}</option>`).join('');
+  if (id) {
+    const p = db.proyectos.find(x=>x.id===id);
+    document.getElementById('mp-title').textContent='Editar Proyecto';
+    document.getElementById('mp-id').value=id;
+    document.getElementById('mp-nombre').value=p.nombre;
+    document.getElementById('mp-dept').value=p.deptId;
+    document.getElementById('mp-resp').value=p.responsableId;
+    document.getElementById('mp-estado').value=p.estado;
+    document.getElementById('mp-prio').value=p.prioridad;
+    document.getElementById('mp-inicio').value=p.inicio||'';
+    document.getElementById('mp-fin').value=p.fin||'';
+    document.getElementById('mp-presupuesto').value=p.presupuesto||'';
+    document.getElementById('mp-avance').value=p.avance||0;
+    document.getElementById('mp-desc').value=p.desc||'';
+    document.getElementById('mp-color').value=p.color||'#3d7fff';
+  } else {
+    document.getElementById('mp-title').textContent='Nuevo Proyecto';
+    ['mp-id','mp-nombre','mp-desc'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('mp-estado').value='activo'; document.getElementById('mp-prio').value='media';
+    document.getElementById('mp-inicio').value=today(); document.getElementById('mp-fin').value='';
+    document.getElementById('mp-presupuesto').value=''; document.getElementById('mp-avance').value='0';
+    if (currentUser.deptId) document.getElementById('mp-dept').value=currentUser.deptId;
+  }
+  openModal('modal-proyecto');
+}
+
+function saveProyecto() {
+  const nombre=document.getElementById('mp-nombre').value.trim();
+  const deptId=+document.getElementById('mp-dept').value;
+  const respId=+document.getElementById('mp-resp').value;
+  const inicio=document.getElementById('mp-inicio').value;
+  const fin=document.getElementById('mp-fin').value;
+  if (!nombre||!deptId||!respId||!inicio||!fin) { notify('Completa los campos requeridos.','err'); return; }
+  const obj={nombre,deptId,responsableId:respId,estado:document.getElementById('mp-estado').value,
+    prioridad:document.getElementById('mp-prio').value,inicio,fin,
+    presupuesto:+document.getElementById('mp-presupuesto').value||0,
+    avance:Math.min(100,Math.max(0,+document.getElementById('mp-avance').value||0)),
+    desc:document.getElementById('mp-desc').value.trim(), color:document.getElementById('mp-color').value};
+  const id=+document.getElementById('mp-id').value;
+  if (id) { const idx=db.proyectos.findIndex(x=>x.id===id); db.proyectos[idx]={...db.proyectos[idx],...obj}; notify('Proyecto actualizado ✓'); }
+  else { obj.id=db.nextId.proyectos++; db.proyectos.push(obj); notify('Proyecto creado ✓'); }
+  closeModal('modal-proyecto'); renderProyectos();
+}
+
+// ──────────────────────────────────────────────
+//  DETALLE PROYECTO
+// ──────────────────────────────────────────────
+let detalleProyectoId = null;
+
+function openProyectoDetalle(id) {
+  detalleProyectoId = id;
+  showPage('proyecto-detalle');
+  renderProyectoDetalle(id);
+}
+
+function renderProyectoDetalle(id) {
+  const p   = db.proyectos.find(x=>x.id===id);
+  if (!p) return;
+  const d   = getDept(p.deptId);
+  const u   = getUser(p.responsableId);
+  const sa  = db.subactividades.filter(s=>s.proyectoId===id);
+  const ops = db.operaciones.filter(o=>o.proyectoId===id);
+  const bud = db.presupuestos.filter(b=>b.proyectoId===id);
+  const ing = bud.filter(b=>b.tipo==='ingreso').reduce((s,b)=>s+b.monto,0);
+  const gst = bud.filter(b=>b.tipo==='gasto'&&b.estado==='aprobado').reduce((s,b)=>s+b.monto,0);
+  const bpct= ing>0?Math.min(100,Math.round(gst/ing*100)):0;
+
+  document.getElementById('pd-title').textContent = p.nombre;
+  document.getElementById('pd-sub').textContent = `${d.icono||''} ${d.nombre||''} · PM: ${u.nombre} · ${fmtDate(p.inicio)} → ${fmtDate(p.fin)}`;
+  document.getElementById('pd-actions').innerHTML = `
+    <button class="btn btn-ghost btn-sm" onclick="openModalProyecto(${p.id})">✏️ Editar proyecto</button>
+    <button class="btn btn-primary btn-sm" onclick="openModalSubact(null,${p.id})">+ Actividad</button>
+    <button class="btn btn-teal btn-sm" onclick="openModalOperacion(${p.id})">+ Operación</button>
+  `;
+
+  // Summary strip
+  const doneCount = sa.filter(s=>s.estado==='completado').length;
+  const summaryHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:22px">
+      <div class="stat-card stat-blue"><div class="stat-val">${p.avance}%</div><div class="stat-label">Avance Global</div></div>
+      <div class="stat-card stat-teal"><div class="stat-val">${sa.length}</div><div class="stat-label">Actividades</div></div>
+      <div class="stat-card stat-green"><div class="stat-val">${doneCount}</div><div class="stat-label">Completadas</div></div>
+      <div class="stat-card stat-yellow"><div class="stat-val">${fmtMoney(ing)}</div><div class="stat-label">Presupuesto</div></div>
+      <div class="stat-card stat-${bpct>90?'red':'purple'}"><div class="stat-val">${fmtMoney(gst)}</div><div class="stat-label">Gasto Aprobado</div></div>
+      <div class="stat-card stat-${bpct>90?'red':bpct>60?'yellow':'green'}"><div class="stat-val">${bpct}%</div><div class="stat-label">% Gasto / Presup.</div></div>
+    </div>
+  `;
+
+  // Tabs
+  const tabsHTML = `
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-actividades-proy')">📋 Actividades (${sa.length})</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-presup-proy')">💰 Presupuesto</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-ops-proy')">⚡ Operaciones (${ops.length})</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-gantt-proy')">📅 Cronograma</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-info-proy')">ℹ️ Info</button>
+    </div>
+
+    <!-- Actividades del proyecto -->
+    <div class="tab-panel active" id="tab-actividades-proy">
+      <div class="section-header">
+        <div class="section-title">Actividades del Proyecto</div>
+        <button class="btn btn-primary btn-sm" onclick="openModalSubact(null,${p.id})">+ Nueva</button>
+      </div>
+      ${renderSubactividades(id)}
+    </div>
+
+    <!-- Presupuesto -->
+    <div class="tab-panel" id="tab-presup-proy">
+      <div class="section-header">
+        <div class="section-title">Control Presupuestal</div>
+        <button class="btn btn-primary btn-sm" onclick="openModalPresupuesto(${p.id})">+ Registro</button>
+      </div>
+      ${renderBudgetDetail(id)}
+    </div>
+
+    <!-- Operaciones -->
+    <div class="tab-panel" id="tab-ops-proy">
+      <div class="section-header">
+        <div class="section-title">Bitácora de Operaciones</div>
+        <button class="btn btn-primary btn-sm" onclick="openModalOperacion(${p.id})">+ Registro</button>
+      </div>
+      ${renderOpsList(id)}
+    </div>
+
+    <!-- Gantt -->
+    <div class="tab-panel" id="tab-gantt-proy">
+      <div class="section-title" style="margin-bottom:14px">Cronograma de Actividades</div>
+      ${renderGantt(id)}
+    </div>
+
+    <!-- Info -->
+    <div class="tab-panel" id="tab-info-proy">
+      <div class="card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div><div class="field-label">Nombre</div><div style="font-weight:600;margin-top:4px">${p.nombre}</div></div>
+          <div><div class="field-label">Estado</div><div style="margin-top:4px">${estadoBadge(p.estado)}</div></div>
+          <div><div class="field-label">Departamento</div><div style="margin-top:4px">${d.icono||''} ${d.nombre||'–'}</div></div>
+          <div><div class="field-label">Project Manager</div><div style="margin-top:4px">${u.nombre}</div></div>
+          <div><div class="field-label">Fecha Inicio</div><div style="margin-top:4px">${fmtDate(p.inicio)}</div></div>
+          <div><div class="field-label">Fecha Fin</div><div style="margin-top:4px">${fmtDate(p.fin)}</div></div>
+          <div><div class="field-label">Presupuesto</div><div style="margin-top:4px;font-family:var(--heading);font-size:18px;font-weight:700">${fmtMoney(p.presupuesto)}</div></div>
+          <div><div class="field-label">Prioridad</div><div style="margin-top:4px">${prioBadge(p.prioridad)}</div></div>
+          <div style="grid-column:span 2"><div class="field-label">Descripción / Alcance</div><div style="margin-top:4px;line-height:1.6;color:var(--text2)">${p.desc||'–'}</div></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('pd-content').innerHTML = summaryHTML + tabsHTML;
+}
+
+function switchTab(btn, panelId) {
+  const bar = btn.closest('.tab-bar');
+  bar.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const container = bar.nextElementSibling.closest ? bar.parentElement : bar.parentElement;
+  bar.parentElement.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+}
+
+// Render subactividades
+function renderSubactividades(proyId) {
+  const sa = db.subactividades.filter(s=>s.proyectoId===proyId);
+  if (!sa.length) return `<div class="empty-state"><div class="ico">📋</div><h3>Sin actividades</h3><p>Añade la primera actividad al proyecto.</p></div>`;
+  return sa.map(a => {
+    const u = getUser(a.responsableId);
+    const ssas = db.subsubactividades.filter(ss=>ss.subactId===a.id);
+    const ssDone = ssas.filter(ss=>ss.estado==='completado').length;
+    const estado = a.estado;
+    return `
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+            <span style="font-weight:600;font-size:14px">${a.nombre}</span>
+            ${estadoBadge(estado)} ${prioBadge(a.prioridad)}
+          </div>
+          ${a.desc?`<div style="font-size:12px;color:var(--text2);margin-bottom:8px">${a.desc}</div>`:''}
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <div class="prog-bar" style="flex:1;max-width:200px"><div class="prog-fill" style="width:${a.avance||0}%;background:${progColor(a.avance||0)}"></div></div>
+            <span style="font-size:12px;font-weight:700;color:${progColor(a.avance||0)}">${a.avance||0}%</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--text2)">
+            <span>👤 ${u.nombre}</span>
+            <span>📅 ${fmtDate(a.inicio)} → ${fmtDate(a.limite)}</span>
+            ${ssas.length?`<span>✅ ${ssDone}/${ssas.length} sub-tareas</span>`:''}
+          </div>
+
+          <!-- Sub-tareas -->
+          ${ssas.length?`<div class="subact-list">
+            ${ssas.map(ss => {
+              const su = getUser(ss.responsableId);
+              return `<div class="subact-item">
+                <div class="subact-check ${ss.estado==='completado'?'done':''}" onclick="toggleSubSubact(${ss.id})"></div>
+                <div class="subact-name ${ss.estado==='completado'?'done-text':''}">${ss.nombre}</div>
+                <div class="subact-meta">
+                  <span>${su.nombre.split(' ')[0]}</span>
+                  <span>${fmtDate(ss.limite)}</span>
+                  <button class="btn btn-danger btn-xs" onclick="delSubSubact(${ss.id},${a.id})">✕</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`:''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0">
+          <button class="btn btn-ghost btn-xs" onclick="openModalSubact(${a.id},${proyId})">✏️</button>
+          <button class="btn btn-teal btn-xs"  onclick="openModalSubSubact(${a.id})">+🔸</button>
+          <button class="btn btn-danger btn-xs" onclick="delSubact(${a.id})">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Budget detail for project
+function renderBudgetDetail(proyId) {
+  const bud = db.presupuestos.filter(b=>b.proyectoId===proyId);
+  const ing = bud.filter(b=>b.tipo==='ingreso').reduce((s,b)=>s+b.monto,0);
+  const gst = bud.filter(b=>b.tipo==='gasto').reduce((s,b)=>s+b.monto,0);
+  const gstAprobado = bud.filter(b=>b.tipo==='gasto'&&b.estado==='aprobado').reduce((s,b)=>s+b.monto,0);
+  const bpct = ing>0?Math.min(100,Math.round(gstAprobado/ing*100)):0;
+  if (!bud.length) return `<div class="empty-state"><div class="ico">💰</div><h3>Sin registros</h3><p>Agrega el presupuesto del proyecto.</p></div>`;
+
+  return `
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px">
+      <div class="stat-card stat-green"><div class="stat-val">${fmtMoney(ing)}</div><div class="stat-label">Ingresos / Presup.</div></div>
+      <div class="stat-card stat-red"><div class="stat-val">${fmtMoney(gst)}</div><div class="stat-label">Gastos Totales</div></div>
+      <div class="stat-card stat-${bpct>90?'red':bpct>60?'yellow':'blue'}">
+        <div class="stat-val">${fmtMoney(ing-gstAprobado)}</div><div class="stat-label">Saldo Disponible</div>
+      </div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px">
+        <span>Ejecución presupuestal</span><span style="color:${bpct>90?'var(--danger)':bpct>60?'var(--warning)':'var(--success)'};font-weight:700">${bpct}%</span>
+      </div>
+      <div class="prog-bar" style="height:10px"><div class="prog-fill" style="width:${bpct}%;background:${bpct>90?'var(--danger)':bpct>60?'var(--warning)':'var(--success)'}"></div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Concepto</th><th>Tipo</th><th>Categoría</th><th>Fecha</th><th>Monto</th><th>Estado</th><th>Acc.</th></tr></thead>
+        <tbody>
+          ${bud.map(b=>`<tr>
+            <td style="font-weight:500">${b.concepto}</td>
+            <td><span class="badge ${b.tipo==='ingreso'?'b-done':'b-overdue'}">${b.tipo==='ingreso'?'↑ Ingreso':'↓ Gasto'}</span></td>
+            <td style="font-size:12px;color:var(--text2)">${b.categoria}</td>
+            <td style="font-size:11px;color:var(--text2)">${fmtDate(b.fecha)}</td>
+            <td style="font-family:var(--heading);font-weight:700;color:${b.tipo==='ingreso'?'var(--success)':'var(--danger)'}">${fmtMoney(b.monto)}</td>
+            <td><span class="badge ${b.estado==='aprobado'?'b-done':b.estado==='pendiente'?'b-pending':'b-overdue'}">${b.estado}</span></td>
+            <td><button class="btn btn-ghost btn-xs" onclick="openModalPresupuesto(${proyId},${b.id})">✏️</button>
+                <button class="btn btn-danger btn-xs" onclick="delPresupuesto(${b.id})" style="margin-left:3px">✕</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// Ops list for project
+function renderOpsList(proyId) {
+  const ops = db.operaciones.filter(o=>o.proyectoId===proyId).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  if (!ops.length) return `<div class="empty-state"><div class="ico">⚡</div><h3>Sin operaciones</h3><p>Registra el primer evento del proyecto.</p></div>`;
+  return ops.map(o => {
+    const u = getUser(o.responsableId);
+    return `<div class="oplog-item">
+      <div class="oplog-dot" style="background:${{'avance':'var(--success)','incidencia':'var(--danger)','reunion':'var(--accent)','entrega':'var(--accent3)','cambio':'var(--warning)','pago':'var(--accent2)'}[o.tipo]||'var(--muted)'}"></div>
+      <div class="oplog-content">
+        <div class="oplog-title">${opIcon(o.tipo)} ${o.titulo} ${o.monto?`<span style="color:var(--warning);font-size:12px;margin-left:6px">${fmtMoney(o.monto)}</span>`:''}</div>
+        ${o.desc?`<div style="font-size:12px;color:var(--text2);margin-top:3px;line-height:1.5">${o.desc}</div>`:''}
+        <div class="oplog-meta">${fmtDate(o.fecha)} · ${u.nombre} · <span class="badge b-pending" style="font-size:10px">${o.tipo}</span></div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        <button class="btn btn-ghost btn-xs" onclick="openModalOperacion(${proyId},${o.id})">✏️</button>
+        <button class="btn btn-danger btn-xs" onclick="delOperacion(${o.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── SVG GANTT ───────────────────────────────
+function renderGantt(proyId) {
+  const p  = db.proyectos.find(x=>x.id===proyId);
+  const sa = db.subactividades.filter(s=>s.proyectoId===proyId);
+  if (!sa.length) return `<div class="empty-state"><p>Sin actividades para mostrar en cronograma.</p></div>`;
+
+  const pStart  = new Date(p.inicio);
+  const pEnd    = new Date(p.fin);
+  const todayD  = new Date(today());
+  const totalMs = Math.max(1, pEnd - pStart);
+
+  // SVG dimensions
+  const ROW_H   = 38;
+  const LABEL_W = 200;
+  const CHART_W = 760;
+  const HEADER_H= 56;
+  const PADDING = 10;
+  const svgH    = HEADER_H + sa.length * ROW_H + PADDING*2;
+  const svgW    = LABEL_W + CHART_W + 80;
+
+  // Month labels across top
+  const months = [];
+  let cur = new Date(pStart.getFullYear(), pStart.getMonth(), 1);
+  while (cur <= pEnd) {
+    const xPct = (cur - pStart) / totalMs;
+    months.push({ label: cur.toLocaleDateString('es-MX',{month:'short',year:'2-digit'}), x: LABEL_W + xPct * CHART_W });
+    cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1);
+  }
+
+  // Today line x
+  const todayX = LABEL_W + Math.min(1, Math.max(0, (todayD - pStart) / totalMs)) * CHART_W;
+
+  // Grid lines (months)
+  const gridLines = months.map(m =>
+    `<line x1="${m.x}" y1="${HEADER_H}" x2="${m.x}" y2="${svgH - PADDING}" stroke="rgba(30,35,64,.07)" stroke-width="1"/>`
+  ).join('');
+
+  // Month labels
+  const monthLabels = months.map(m =>
+    `<text x="${m.x+4}" y="${HEADER_H-8}" font-size="10" fill="#9aa3bf" font-family="DM Sans,sans-serif">${m.label}</text>`
+  ).join('');
+
+  // Rows
+  const rows = sa.map((a, i) => {
+    const y = HEADER_H + i * ROW_H;
+    const aStart = new Date(a.inicio || p.inicio);
+    const aEnd   = new Date(a.limite  || p.fin);
+    const barX   = LABEL_W + Math.max(0, (aStart - pStart) / totalMs) * CHART_W;
+    const barW   = Math.max(6, Math.min(LABEL_W + CHART_W - barX,
+                   ((aEnd - aStart) / totalMs) * CHART_W));
+    const avance = a.avance || 0;
+    const fillW  = barW * avance / 100;
+    const estado = a.estado;
+    const barColor = estado==='completado' ? '#059669' :
+                     estado==='en_progreso'? '#3d7fff' :
+                     estado==='vencido'    ? '#dc2626' : '#9aa3bf';
+    const u = getUser(a.responsableId);
+
+    // Milestone diamond if bar is very short (< 12px)
+    const isMilestone = barW < 12;
+
+    // Row background alternate
+    const rowBg = i%2===0 ? 'rgba(30,35,64,.03)' : 'transparent';
+
+    // Truncate label
+    const lbl = a.nombre.length>26 ? a.nombre.slice(0,25)+'…' : a.nombre;
+
+    return `
+      <rect x="0" y="${y}" width="${svgW}" height="${ROW_H}" fill="${rowBg}"/>
+      <text x="12" y="${y+ROW_H/2+4}" font-size="12" fill="#5a6380" font-family="DM Sans,sans-serif">${lbl}</text>
+      ${isMilestone
+        ? `<polygon points="${barX},${y+ROW_H/2-8} ${barX+8},${y+ROW_H/2} ${barX},${y+ROW_H/2+8} ${barX-8},${y+ROW_H/2}" fill="${barColor}" opacity=".85"/>`
+        : `
+        <rect x="${barX}" y="${y+8}" width="${barW}" height="${ROW_H-16}" rx="4" fill="${barColor}" opacity=".22"/>
+        <rect x="${barX}" y="${y+8}" width="${fillW}" height="${ROW_H-16}" rx="4" fill="${barColor}" opacity=".85"/>
+        <text x="${barX + barW + 5}" y="${y+ROW_H/2+4}" font-size="10" fill="${barColor}" font-family="DM Sans,sans-serif" font-weight="700">${avance}%</text>
+        `
+      }
+    `;
+  }).join('');
+
+  // Today line
+  const todayLine = todayX >= LABEL_W && todayX <= LABEL_W+CHART_W ? `
+    <line x1="${todayX}" y1="${HEADER_H-6}" x2="${todayX}" y2="${svgH-PADDING}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3" opacity=".7"/>
+    <rect x="${todayX-18}" y="${HEADER_H-20}" width="36" height="14" rx="4" fill="#dc2626" opacity=".85"/>
+    <text x="${todayX}" y="${HEADER_H-9}" font-size="9" fill="white" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700">HOY</text>
+  ` : '';
+
+  // Legend
+  const legend = `
+    <rect x="${LABEL_W}" y="8" width="12" height="12" rx="3" fill="#059669" opacity=".85"/>
+    <text x="${LABEL_W+16}" y="19" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">Completado</text>
+    <rect x="${LABEL_W+90}" y="8" width="12" height="12" rx="3" fill="#2563eb" opacity=".85"/>
+    <text x="${LABEL_W+106}" y="19" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">En progreso</text>
+    <rect x="${LABEL_W+190}" y="8" width="12" height="12" rx="3" fill="#9aa3bf" opacity=".85"/>
+    <text x="${LABEL_W+206}" y="19" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">Pendiente</text>
+    <rect x="${LABEL_W+270}" y="8" width="12" height="12" rx="3" fill="#dc2626" opacity=".85"/>
+    <text x="${LABEL_W+286}" y="19" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">Vencido</text>
+    <line x1="${LABEL_W+350}" y1="9" x2="${LABEL_W+362}" y2="9" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="${LABEL_W+366}" y="14" font-size="10" fill="#5a6380" font-family="DM Sans,sans-serif">Hoy</text>
+  `;
+
+  // Timeline bar at top for project
+  const projBarX = LABEL_W;
+  const projBarW = CHART_W;
+  const projFillW = Math.max(0, Math.min(projBarW, (todayD - pStart) / totalMs * projBarW));
+
+  const projBar = `
+    <rect x="${projBarX}" y="${HEADER_H-4}" width="${projBarW}" height="4" rx="2" fill="rgba(30,35,64,.08)"/>
+    <rect x="${projBarX}" y="${HEADER_H-4}" width="${projFillW}" height="4" rx="2" fill="${p.color}" opacity=".7"/>
+    <text x="${projBarX}" y="${HEADER_H-8}" font-size="10" fill="${p.color}" font-family="DM Sans,sans-serif">${fmtDate(p.inicio)}</text>
+    <text x="${projBarX+projBarW}" y="${HEADER_H-8}" font-size="10" fill="${p.color}" font-family="DM Sans,sans-serif" text-anchor="end">${fmtDate(p.fin)}</text>
+  `;
+
+  return `<div class="gantt-svg-wrap">
+    <svg width="${svgW}" height="${svgH}" style="min-width:${svgW}px">
+      <rect width="${svgW}" height="${svgH}" fill="#ffffff" rx="8"/>
+      ${legend}
+      ${projBar}
+      ${gridLines}
+      ${monthLabels}
+      ${rows}
+      ${todayLine}
+      <line x1="${LABEL_W}" y1="${HEADER_H}" x2="${LABEL_W}" y2="${svgH-PADDING}" stroke="rgba(30,35,64,.10)" stroke-width="1"/>
+    </svg>
+  </div>`;
+}
+
+// ──────────────────────────────────────────────
+//  MODAL SUBACT
+// ──────────────────────────────────────────────
+function openModalSubact(id, proyId) {
+  document.getElementById('msa-resp').innerHTML = db.users.map(u=>`<option value="${u.id}">${u.nombre}</option>`).join('');
+  if (id) {
+    const a = db.subactividades.find(x=>x.id===id);
+    document.getElementById('msa-title').textContent='Editar Actividad';
+    document.getElementById('msa-id').value=id;
+    document.getElementById('msa-proy-id').value=a.proyectoId;
+    document.getElementById('msa-nombre').value=a.nombre;
+    document.getElementById('msa-resp').value=a.responsableId;
+    document.getElementById('msa-prio').value=a.prioridad;
+    document.getElementById('msa-estado').value=a.estado;
+    document.getElementById('msa-avance').value=a.avance||0;
+    document.getElementById('msa-inicio').value=a.inicio||'';
+    document.getElementById('msa-limite').value=a.limite||'';
+    document.getElementById('msa-desc').value=a.desc||'';
+  } else {
+    document.getElementById('msa-title').textContent='Nueva Actividad';
+    ['msa-id','msa-nombre','msa-desc'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('msa-proy-id').value=proyId;
+    document.getElementById('msa-prio').value='media'; document.getElementById('msa-estado').value='pendiente';
+    document.getElementById('msa-avance').value='0';
+    document.getElementById('msa-inicio').value=today(); document.getElementById('msa-limite').value='';
+  }
+  openModal('modal-subact');
+}
+
+function saveSubact() {
+  const nombre=document.getElementById('msa-nombre').value.trim();
+  const proyId=+document.getElementById('msa-proy-id').value;
+  const respId=+document.getElementById('msa-resp').value;
+  if (!nombre||!respId) { notify('Completa los campos requeridos.','err'); return; }
+  const obj={proyectoId:proyId,nombre,responsableId:respId,prioridad:document.getElementById('msa-prio').value,
+    estado:document.getElementById('msa-estado').value,avance:Math.min(100,Math.max(0,+document.getElementById('msa-avance').value||0)),
+    inicio:document.getElementById('msa-inicio').value,limite:document.getElementById('msa-limite').value,
+    desc:document.getElementById('msa-desc').value.trim()};
+  const id=+document.getElementById('msa-id').value;
+  if (id) { const idx=db.subactividades.findIndex(x=>x.id===id); db.subactividades[idx]={...db.subactividades[idx],...obj}; notify('Actividad actualizada ✓'); }
+  else { obj.id=db.nextId.subactividades++; db.subactividades.push(obj); notify('Actividad creada ✓'); }
+  closeModal('modal-subact');
+  // recalc project avance
+  recalcProjectAvance(proyId);
+  renderProyectoDetalle(proyId);
+}
+
+function delSubact(id) {
+  const sa = db.subactividades.find(x=>x.id===id);
+  if (!confirm('¿Eliminar esta actividad?')) return;
+  db.subsubactividades = db.subsubactividades.filter(ss=>ss.subactId!==id);
+  db.subactividades = db.subactividades.filter(x=>x.id!==id);
+  notify('Eliminada.','err');
+  recalcProjectAvance(sa.proyectoId);
+  renderProyectoDetalle(sa.proyectoId);
+}
+
+function recalcProjectAvance(proyId) {
+  const sa = db.subactividades.filter(s=>s.proyectoId===proyId);
+  if (!sa.length) return;
+  const avg = Math.round(sa.reduce((s,a)=>s+(a.avance||0),0)/sa.length);
+  const p = db.proyectos.find(x=>x.id===proyId);
+  if (p) p.avance = avg;
+}
+
+// ──────────────────────────────────────────────
+//  MODAL SUB-SUBACT
+// ──────────────────────────────────────────────
+function openModalSubSubact(subactId) {
+  document.getElementById('mssa-resp').innerHTML = db.users.map(u=>`<option value="${u.id}">${u.nombre}</option>`).join('');
+  document.getElementById('mssa-act-id').value=subactId;
+  document.getElementById('mssa-nombre').value='';
+  document.getElementById('mssa-limite').value='';
+  openModal('modal-subsubact');
+}
+
+function saveSubSubact() {
+  const subactId=+document.getElementById('mssa-act-id').value;
+  const nombre=document.getElementById('mssa-nombre').value.trim();
+  if (!nombre) { notify('Escribe un nombre.','err'); return; }
+  db.subsubactividades.push({
+    id:db.nextId.subsubactividades++, subactId,
+    nombre, responsableId:+document.getElementById('mssa-resp').value,
+    estado:'pendiente', limite:document.getElementById('mssa-limite').value
+  });
+  notify('Sub-tarea añadida ✓');
+  closeModal('modal-subsubact');
+  const sa = db.subactividades.find(x=>x.id===subactId);
+  if (sa) renderProyectoDetalle(sa.proyectoId);
+}
+
+function toggleSubSubact(id) {
+  const ss = db.subsubactividades.find(x=>x.id===id);
+  if (!ss) return;
+  ss.estado = ss.estado==='completado'?'pendiente':'completado';
+  const sa = db.subactividades.find(x=>x.id===ss.subactId);
+  if (sa) renderProyectoDetalle(sa.proyectoId);
+}
+
+function delSubSubact(id, subactId) {
+  db.subsubactividades=db.subsubactividades.filter(x=>x.id!==id);
+  const sa = db.subactividades.find(x=>x.id===subactId);
+  if (sa) renderProyectoDetalle(sa.proyectoId);
+}
+
+// ──────────────────────────────────────────────
+//  PRESUPUESTOS
+// ──────────────────────────────────────────────
+function renderPresupuestos() {
+  const fp = document.getElementById('fb-proy');
+  if (fp.options.length<=1) db.proyectos.forEach(p=>{ const o=document.createElement('option'); o.value=p.id; o.textContent=p.nombre; fp.appendChild(o); });
+
+  const bud = db.presupuestos;
+  const ing = bud.filter(b=>b.tipo==='ingreso').reduce((s,b)=>s+b.monto,0);
+  const gst = bud.filter(b=>b.tipo==='gasto').reduce((s,b)=>s+b.monto,0);
+  const gstAprobado = bud.filter(b=>b.tipo==='gasto'&&b.estado==='aprobado').reduce((s,b)=>s+b.monto,0);
+
+  document.getElementById('budget-stats').innerHTML = `
+    <div class="stat-card stat-green"><div class="stat-val">${fmtMoney(ing)}</div><div class="stat-label">Total Ingresos / Presup.</div></div>
+    <div class="stat-card stat-red"><div class="stat-val">${fmtMoney(gst)}</div><div class="stat-label">Total Gastos</div></div>
+    <div class="stat-card stat-blue"><div class="stat-val">${fmtMoney(ing-gstAprobado)}</div><div class="stat-label">Saldo Disponible</div></div>
+    <div class="stat-card stat-yellow"><div class="stat-val">${bud.length}</div><div class="stat-label">Registros</div></div>
+  `;
+
+  let items = [...bud];
+  const q   = (document.getElementById('search-budget').value||'').toLowerCase();
+  const fpv = document.getElementById('fb-proy').value;
+  const ftv = document.getElementById('fb-tipo').value;
+  if (q)   items = items.filter(b=>b.concepto.toLowerCase().includes(q));
+  if (fpv) items = items.filter(b=>b.proyectoId==fpv);
+  if (ftv) items = items.filter(b=>b.tipo===ftv);
+  items.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+
+  const rows = items.map(b => {
+    const p = getProyecto(b.proyectoId);
+    return `<tr>
+      <td style="font-weight:500">${b.concepto}</td>
+      <td style="font-size:12px">${p.nombre||'–'}</td>
+      <td><span class="badge ${b.tipo==='ingreso'?'b-done':'b-overdue'}">${b.tipo==='ingreso'?'↑ Ingreso':'↓ Gasto'}</span></td>
+      <td style="font-size:11px;color:var(--text2)">${b.categoria}</td>
+      <td style="font-size:11px;color:var(--text2)">${fmtDate(b.fecha)}</td>
+      <td style="font-family:var(--heading);font-weight:700;color:${b.tipo==='ingreso'?'var(--success)':'var(--danger)'}">${fmtMoney(b.monto)}</td>
+      <td><span class="badge ${b.estado==='aprobado'?'b-done':b.estado==='pendiente'?'b-pending':'b-overdue'}">${b.estado}</span></td>
+      <td><button class="btn btn-ghost btn-xs" onclick="openModalPresupuesto(${b.proyectoId||0},${b.id})">✏️</button>
+          <button class="btn btn-danger btn-xs" onclick="delPresupuesto(${b.id})" style="margin-left:3px">✕</button></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('budget-table').innerHTML = items.length ?
+    `<table><thead><tr><th>Concepto</th><th>Proyecto</th><th>Tipo</th><th>Categoría</th><th>Fecha</th><th>Monto</th><th>Estado</th><th>Acc.</th></tr></thead><tbody>${rows}</tbody></table>` :
+    `<div class="empty-state"><div class="ico">💰</div><h3>Sin registros</h3></div>`;
+}
+
+function openModalPresupuesto(proyId, id) {
+  document.getElementById('mbud-proy').innerHTML = `<option value="">Sin proyecto</option>` + db.proyectos.map(p=>`<option value="${p.id}">${p.nombre}</option>`).join('');
+  if (id) {
+    const b = db.presupuestos.find(x=>x.id===id);
+    document.getElementById('mbud-title').textContent='Editar Registro';
+    document.getElementById('mbud-id').value=id;
+    document.getElementById('mbud-proy').value=b.proyectoId||'';
+    document.getElementById('mbud-tipo').value=b.tipo;
+    document.getElementById('mbud-concepto').value=b.concepto;
+    document.getElementById('mbud-monto').value=b.monto;
+    document.getElementById('mbud-fecha').value=b.fecha||'';
+    document.getElementById('mbud-cat').value=b.categoria;
+    document.getElementById('mbud-estado').value=b.estado;
+    document.getElementById('mbud-notas').value=b.notas||'';
+  } else {
+    document.getElementById('mbud-title').textContent='Nuevo Registro';
+    ['mbud-id','mbud-concepto','mbud-monto','mbud-notas'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('mbud-tipo').value='gasto'; document.getElementById('mbud-cat').value='servicios';
+    document.getElementById('mbud-estado').value='aprobado'; document.getElementById('mbud-fecha').value=today();
+    if (proyId) document.getElementById('mbud-proy').value=proyId;
+  }
+  openModal('modal-presupuesto');
+}
+
+function savePresupuesto() {
+  const concepto=document.getElementById('mbud-concepto').value.trim();
+  const monto=+document.getElementById('mbud-monto').value;
+  if (!concepto||!monto) { notify('Completa los campos requeridos.','err'); return; }
+  const obj={proyectoId:+document.getElementById('mbud-proy').value||null,tipo:document.getElementById('mbud-tipo').value,
+    concepto,monto,fecha:document.getElementById('mbud-fecha').value||today(),
+    categoria:document.getElementById('mbud-cat').value,estado:document.getElementById('mbud-estado').value,
+    notas:document.getElementById('mbud-notas').value.trim()};
+  const id=+document.getElementById('mbud-id').value;
+  if (id) { const idx=db.presupuestos.findIndex(x=>x.id===id); db.presupuestos[idx]={...db.presupuestos[idx],...obj}; notify('Actualizado ✓'); }
+  else { obj.id=db.nextId.presupuestos++; db.presupuestos.push(obj); notify('Registro creado ✓'); }
+  closeModal('modal-presupuesto');
+  if (detalleProyectoId && obj.proyectoId===detalleProyectoId) renderProyectoDetalle(detalleProyectoId);
+  else if (document.getElementById('page-presupuestos').classList.contains('active')) renderPresupuestos();
+}
+
+function delPresupuesto(id) {
+  if (!confirm('¿Eliminar este registro?')) return;
+  db.presupuestos=db.presupuestos.filter(x=>x.id!==id); notify('Eliminado.','err');
+  if (detalleProyectoId) renderProyectoDetalle(detalleProyectoId);
+  else renderPresupuestos();
+}
+
+// ──────────────────────────────────────────────
+//  OPERACIONES
+// ──────────────────────────────────────────────
+function renderOperaciones() {
+  const fo = document.getElementById('fo-proy');
+  if (fo.options.length<=1) db.proyectos.forEach(p=>{ const o=document.createElement('option'); o.value=p.id; o.textContent=p.nombre; fo.appendChild(o); });
+
+  const ops = db.operaciones;
+  document.getElementById('op-stats').innerHTML = `
+    <div class="stat-card stat-teal"><div class="stat-val">${ops.length}</div><div class="stat-label">Total registros</div></div>
+    <div class="stat-card stat-green"><div class="stat-val">${ops.filter(o=>o.tipo==='avance').length}</div><div class="stat-label">Avances</div></div>
+    <div class="stat-card stat-red"><div class="stat-val">${ops.filter(o=>o.tipo==='incidencia').length}</div><div class="stat-label">Incidencias</div></div>
+    <div class="stat-card stat-yellow"><div class="stat-val">${fmtMoney(ops.filter(o=>o.tipo==='pago').reduce((s,o)=>s+o.monto,0))}</div><div class="stat-label">Pagos registrados</div></div>
+  `;
+
+  let items = [...ops];
+  const q   = (document.getElementById('search-op').value||'').toLowerCase();
+  const fpv = document.getElementById('fo-proy').value;
+  const ftv = document.getElementById('fo-tipo').value;
+  if (q)   items = items.filter(o=>o.titulo.toLowerCase().includes(q)||(o.desc||'').toLowerCase().includes(q));
+  if (fpv) items = items.filter(o=>o.proyectoId==fpv);
+  if (ftv) items = items.filter(o=>o.tipo===ftv);
+  items.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+
+  document.getElementById('op-list').innerHTML = items.length ? items.map(o => {
+    const p = getProyecto(o.proyectoId); const u = getUser(o.responsableId);
+    return `<div class="oplog-item" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:10px">
+      <div class="oplog-dot" style="background:${{'avance':'var(--success)','incidencia':'var(--danger)','reunion':'var(--accent)','entrega':'var(--accent3)','cambio':'var(--warning)','pago':'var(--accent2)'}[o.tipo]||'var(--muted)'}"></div>
+      <div class="oplog-content">
+        <div class="oplog-title">${opIcon(o.tipo)} ${o.titulo} ${o.monto?`<span style="color:var(--warning);font-size:12px;margin-left:6px">${fmtMoney(o.monto)}</span>`:''}</div>
+        ${p.nombre?`<div style="font-size:11px;color:var(--accent);margin-top:2px">◈ ${p.nombre}</div>`:''}
+        ${o.desc?`<div style="font-size:12px;color:var(--text2);margin-top:4px;line-height:1.5">${o.desc}</div>`:''}
+        <div class="oplog-meta">${fmtDate(o.fecha)} · ${u.nombre} · <span class="badge b-pending" style="font-size:10px">${o.tipo}</span></div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        <button class="btn btn-ghost btn-xs" onclick="openModalOperacion(${o.proyectoId||0},${o.id})">✏️</button>
+        <button class="btn btn-danger btn-xs" onclick="delOperacion(${o.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty-state"><div class="ico">⚡</div><h3>Sin operaciones</h3><p>Registra el primer evento.</p></div>`;
+}
+
+function openModalOperacion(proyId, id) {
+  document.getElementById('mop-proy').innerHTML = `<option value="">Sin proyecto</option>` + db.proyectos.map(p=>`<option value="${p.id}">${p.nombre}</option>`).join('');
+  document.getElementById('mop-resp').innerHTML = db.users.map(u=>`<option value="${u.id}">${u.nombre}</option>`).join('');
+  if (id) {
+    const o = db.operaciones.find(x=>x.id===id);
+    document.getElementById('mop-title').textContent='Editar Operación';
+    document.getElementById('mop-id').value=id;
+    document.getElementById('mop-proy').value=o.proyectoId||'';
+    document.getElementById('mop-tipo').value=o.tipo;
+    document.getElementById('mop-titulo').value=o.titulo;
+    document.getElementById('mop-desc').value=o.desc||'';
+    document.getElementById('mop-fecha').value=o.fecha||'';
+    document.getElementById('mop-resp').value=o.responsableId;
+    document.getElementById('mop-monto').value=o.monto||'';
+  } else {
+    document.getElementById('mop-title').textContent='Nueva Operación';
+    ['mop-id','mop-titulo','mop-desc','mop-monto'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('mop-tipo').value='avance'; document.getElementById('mop-fecha').value=today();
+    if (proyId) document.getElementById('mop-proy').value=proyId;
+    document.getElementById('mop-resp').value=currentUser.id;
+  }
+  openModal('modal-operacion');
+}
+
+function saveOperacion() {
+  const titulo=document.getElementById('mop-titulo').value.trim();
+  if (!titulo) { notify('Escribe un título.','err'); return; }
+  const obj={proyectoId:+document.getElementById('mop-proy').value||null,tipo:document.getElementById('mop-tipo').value,
+    titulo,desc:document.getElementById('mop-desc').value.trim(),
+    fecha:document.getElementById('mop-fecha').value||today(),
+    responsableId:+document.getElementById('mop-resp').value||currentUser.id,
+    monto:+document.getElementById('mop-monto').value||0};
+  const id=+document.getElementById('mop-id').value;
+  if (id) { const idx=db.operaciones.findIndex(x=>x.id===id); db.operaciones[idx]={...db.operaciones[idx],...obj}; notify('Operación actualizada ✓'); }
+  else { obj.id=db.nextId.operaciones++; db.operaciones.push(obj); notify('Operación registrada ✓'); }
+  closeModal('modal-operacion');
+  if (detalleProyectoId && obj.proyectoId===detalleProyectoId) renderProyectoDetalle(detalleProyectoId);
+  else if (document.getElementById('page-operaciones').classList.contains('active')) renderOperaciones();
+}
+
+function delOperacion(id) {
+  const o = db.operaciones.find(x=>x.id===id);
+  if (!confirm('¿Eliminar este registro?')) return;
+  db.operaciones=db.operaciones.filter(x=>x.id!==id); notify('Eliminado.','err');
+  if (detalleProyectoId && o.proyectoId===detalleProyectoId) renderProyectoDetalle(detalleProyectoId);
+  else renderOperaciones();
+}
+
+// ──────────────────────────────────────────────
+//  REPORTES
+// ──────────────────────────────────────────────
+function renderReportes() {
+  const acts  = getActividades();
+  const proys = getProyectos();
+  const bud   = db.presupuestos;
+
+  // ── Cumplimiento por dpto
+  const deptRows = db.depts.map(d => {
+    const da = acts.filter(a=>a.deptId===d.id);
+    const per = da.filter(a=>a.tipo==='periodica');
+    const uni = da.filter(a=>a.tipo==='unica'||!a.tipo);
+    const done = da.filter(a=>a.estado==='completado').length;
+    const pct  = da.length?Math.round(done/da.length*100):0;
+    const venc = da.filter(a=>isVencido(a)||a.estado==='vencido').length;
+    const color= progColor(pct);
+    return `<div style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;min-width:160px;font-weight:600"><span style="color:${d.color}">${d.icono}</span>${d.nombre}</div>
+      <div style="flex:1;min-width:120px"><div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${color}"></div></div></div>
+      <span style="font-family:var(--heading);font-size:20px;font-weight:800;color:${color};min-width:55px;text-align:right">${pct}%</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;min-width:200px">
+        <span class="chip">📋 ${da.length} total</span>
+        <span class="chip">🔁 ${per.length} periódicas</span>
+        <span class="chip">🎯 ${uni.length} únicas</span>
+        ${venc?`<span class="badge b-overdue">⚠ ${venc} vencidas</span>`:`<span class="badge b-done">Al día</span>`}
+      </div>
+    </div>`;
+  }).join('');
+
+  // ── Cumplimiento periódicas por mes
+  const periodicActs = acts.filter(a=>a.tipo==='periodica' && (a.historial||[]).length>0);
+  const mesesSet = new Set();
+  periodicActs.forEach(a=>(a.historial||[]).forEach(h=>mesesSet.add(h.mes)));
+  const meses = [...mesesSet].slice(-6);
+  const calRows = meses.length ? `
+    <div style="margin-bottom:28px">
+      <div style="font-family:var(--heading);font-size:18px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">🔁 Cumplimiento Periódico por Mes</div>
+      <div class="cal-month-grid">
+        ${meses.map(mes=>{
+          const entries = periodicActs.flatMap(a=>(a.historial||[]).filter(h=>h.mes===mes));
+          const avg = entries.length ? Math.round(entries.reduce((s,h)=>s+h.pct,0)/entries.length) : 0;
+          const c = progColor(avg);
+          return `<div class="cal-month-cell">
+            <div class="cal-month-name">${mes}</div>
+            <div class="cal-month-pct" style="color:${c}">${avg}%</div>
+            <div class="cal-month-bar prog-bar"><div class="prog-fill" style="width:${avg}%;background:${c}"></div></div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px">${entries.length} actividades</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>` : '';
+
+  // ── Proyectos tabla
+  const proyRows = proys.map(p => {
+    const pb = bud.filter(b=>b.proyectoId===p.id);
+    const ing= pb.filter(b=>b.tipo==='ingreso').reduce((s,b)=>s+b.monto,0);
+    const gst= pb.filter(b=>b.tipo==='gasto'&&b.estado==='aprobado').reduce((s,b)=>s+b.monto,0);
+    const bpct= ing>0?Math.min(100,Math.round(gst/ing*100)):0;
+    const d  = getDept(p.deptId);
+    return `<tr>
+      <td><span style="display:flex;align-items:center;gap:7px"><span class="color-dot" style="background:${p.color}"></span>${p.nombre}</span></td>
+      <td><span style="color:${d.color};font-size:12px">${d.icono} ${d.nombre}</span></td>
+      <td>${estadoBadge(p.estado)}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="prog-bar" style="width:80px"><div class="prog-fill" style="width:${p.avance}%;background:${p.color}"></div></div>
+          <span style="font-size:11px;font-weight:700">${p.avance}%</span>
+        </div>
+      </td>
+      <td style="font-family:var(--heading);font-size:13px">${fmtMoney(ing)}</td>
+      <td style="font-family:var(--heading);font-size:13px;color:var(--danger)">${fmtMoney(gst)}</td>
+      <td><span style="font-weight:700;color:${bpct>90?'var(--danger)':bpct>60?'var(--warning)':'var(--success)'}">${bpct}%</span></td>
+    </tr>`;
+  }).join('');
+
+  // ── Gantt por proyecto
+  const ganttCards = proys.map(p => {
+    const sa = db.subactividades.filter(s=>s.proyectoId===p.id);
+    const d  = getDept(p.deptId);
+    const done = sa.filter(s=>s.estado==='completado').length;
+    return `<div class="gantt-report-card">
+      <div class="gantt-report-title">
+        <span style="width:14px;height:14px;border-radius:50%;background:${p.color};display:inline-block;flex-shrink:0"></span>
+        ${p.nombre}
+        <span style="font-size:12px;color:var(--text2);font-weight:400">${d.icono} ${d.nombre} · ${fmtDate(p.inicio)} → ${fmtDate(p.fin)}</span>
+        ${estadoBadge(p.estado)}
+        <span style="margin-left:auto;font-family:var(--heading);font-size:18px;font-weight:800;color:${p.color}">${p.avance}%</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="chip">📋 ${sa.length} actividades</span>
+        <span class="chip">✅ ${done}/${sa.length} completadas</span>
+        <span class="chip">📅 ${Math.max(0,Math.round((new Date(p.fin)-new Date())/86400000))} días restantes</span>
+      </div>
+      ${renderGantt(p.id)}
+    </div>`;
+  }).join('');
+
+  // ── Vencidas
+  const vencidas = acts.filter(a=>isVencido(a)||a.estado==='vencido').map(a=>{
+    const d=getDept(a.deptId);
+    return `<tr><td>${a.nombre}</td><td style="color:${d.color};font-size:12px">${d.icono} ${d.nombre}</td>
+      <td style="color:var(--danger)">${fmtDate(a.limite)}</td><td>${a.cumplimiento||0}%</td>
+      <td><span class="chip">${a.tipo==='periodica'?'🔁 Periódica':'🎯 Única'}</span></td></tr>`;
+  }).join('');
+
+  document.getElementById('reportes-content').innerHTML = `
+    <div style="margin-bottom:28px">
+      <div style="font-family:var(--heading);font-size:18px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">📊 Cumplimiento por Departamento</div>
+      ${deptRows}
+    </div>
+    ${calRows}
+    <div style="margin-bottom:28px">
+      <div style="font-family:var(--heading);font-size:18px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">◈ Estado de Proyectos</div>
+      <div class="table-wrap" style="margin-bottom:24px"><table>
+        <thead><tr><th>Proyecto</th><th>Departamento</th><th>Estado</th><th>Avance</th><th>Presupuesto</th><th>Gasto Ejec.</th><th>% Gasto</th></tr></thead>
+        <tbody>${proyRows||'<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Sin proyectos</td></tr>'}</tbody>
+      </table></div>
+    </div>
+    <div style="margin-bottom:28px">
+      <div style="font-family:var(--heading);font-size:18px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">📅 Cronogramas de Proyectos (Gantt)</div>
+      ${ganttCards||`<div class="empty-state"><div class="ico">📅</div><h3>Sin proyectos</h3></div>`}
+    </div>
+    ${vencidas?`<div>
+      <div style="font-family:var(--heading);font-size:18px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">⚠️ Actividades Vencidas</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Actividad</th><th>Departamento</th><th>Fecha Límite</th><th>Avance</th><th>Tipo</th></tr></thead>
+        <tbody>${vencidas}</tbody>
+      </table></div>
+    </div>`:''}
+  `;
+}
+
+// ──────────────────────────────────────────────
+//  USUARIOS
+// ──────────────────────────────────────────────
+function renderUsuarios() {
+  document.getElementById('users-grid').innerHTML = db.users.map(u => {
+    const d = getDept(u.deptId);
+    const rMap = {admin:'b-admin',gerente:'b-mgr',usuario:'b-user'};
+    return `<div class="card" style="display:flex;align-items:center;gap:12px">
+      <div style="width:42px;height:42px;border-radius:50%;background:${u.color};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;font-family:var(--heading)">${initials(u.nombre)}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;font-size:13px">${u.nombre}</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">${d.nombre||'Sin departamento'}</div>
+        <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap"><span class="badge ${rMap[u.rol]||''}">${rolLabel(u.rol)}</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <button class="btn btn-ghost btn-xs" onclick="openModalUsuario(${u.id})">✏️</button>
+        ${u.id!==currentUser.id?`<button class="btn btn-danger btn-xs" onclick="delUsuario(${u.id})">✕</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openModalUsuario(id) {
+  document.getElementById('mu-dept').innerHTML = `<option value="">Sin departamento</option>` + db.depts.map(d=>`<option value="${d.id}">${d.icono} ${d.nombre}</option>`).join('');
+  if (id) {
+    const u = db.users.find(x=>x.id===id);
+    document.getElementById('mu-title').textContent='Editar Usuario';
+    document.getElementById('mu-id').value=id;
+    document.getElementById('mu-nombre').value=u.nombre;
+    document.getElementById('mu-login').value=u.login;
+    document.getElementById('mu-pass').value=u.pass;
+    document.getElementById('mu-rol').value=u.rol;
+    document.getElementById('mu-dept').value=u.deptId||'';
+    document.getElementById('mu-email').value=u.email||'';
+  } else {
+    document.getElementById('mu-title').textContent='Nuevo Usuario';
+    ['mu-id','mu-nombre','mu-login','mu-pass','mu-email'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('mu-rol').value='usuario'; document.getElementById('mu-dept').value='';
+  }
+  openModal('modal-usuario');
+}
+
+function saveUsuario() {
+  const nombre=document.getElementById('mu-nombre').value.trim();
+  const login =document.getElementById('mu-login').value.trim();
+  const pass  =document.getElementById('mu-pass').value;
+  if (!nombre||!login||!pass) { notify('Completa los campos requeridos.','err'); return; }
+  if (pass.length<6) { notify('Contraseña mínimo 6 caracteres.','err'); return; }
+  const obj={nombre,login,pass,rol:document.getElementById('mu-rol').value,
+    deptId:+document.getElementById('mu-dept').value||null, email:document.getElementById('mu-email').value.trim()};
+  const id=+document.getElementById('mu-id').value;
+  if (id) {
+    const dup=db.users.find(x=>x.login===login&&x.id!==id);
+    if (dup) { notify('Ese usuario ya existe.','err'); return; }
+    const idx=db.users.findIndex(x=>x.id===id); db.users[idx]={...db.users[idx],...obj}; notify('Usuario actualizado ✓');
+  } else {
+    if (db.users.find(x=>x.login===login)) { notify('Ese usuario ya existe.','err'); return; }
+    obj.id=db.nextId.users++; obj.color=COLORS[(obj.id-1)%COLORS.length]; db.users.push(obj); notify('Usuario creado ✓');
+  }
+  closeModal('modal-usuario'); renderUsuarios();
+}
+
+function delUsuario(id) {
+  if (!confirm('¿Eliminar este usuario?')) return;
+  db.users=db.users.filter(u=>u.id!==id); notify('Usuario eliminado.','err'); renderUsuarios();
+}
+</script>
+</body>
+</html>
